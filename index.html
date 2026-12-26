@@ -2844,14 +2844,19 @@
   const forms = [$('transactionForm'), $('staffTransactionForm')];
   const closeSheet = () => forms.forEach(f => f.classList.remove('open'));
   forms.forEach(f => { const c = make('button', '', 'Close', 'btn mClose'); c.onclick = closeSheet; f.appendChild(c); });
-  const sync = () => { document.body.dataset.tab = ['dashboardView','ledgerView','staffView','historyView'].find(v => $(v).style.display !== 'none') || 'dashboardView'; };
+  // The account list and an open account are two different screens of the Ledgers tab.
+  const sync = () => {
+    const listing = $('ledgersSection').style.display !== 'none';
+    document.body.classList.toggle('listing', listing);
+    document.body.dataset.tab = listing ? 'ledgerView' : ['dashboardView','ledgerView','staffView','historyView'].find(v => $(v).style.display !== 'none') || 'dashboardView';
+  };
   document.addEventListener('click', e => {
     const t = e.target.closest('button'), was = actions.classList.contains('open');
     actions.classList.toggle('open', t === more && !was);
     if (!t) return;
-    if (t.parentNode === nav) { closeSheet(); window.scrollTo(0, 0); document.body.classList.toggle('listing', t.id === 'nav-ledgers'); }
-    if (t === back) { closeSheet(); document.body.classList.add('listing'); }
-    if (t.closest('#borrowerList')) { document.body.classList.remove('listing'); window.scrollTo(0, 0); }
+    if (t.parentNode === nav) { closeSheet(); window.scrollTo(0, 0); }
+    if (t === back) { closeSheet(); window.switchTab('ledgers'); }
+    if (t.closest('#borrowerList')) window.scrollTo(0, 0);
     if (t === add) { const f = forms[document.body.dataset.tab === 'staffView' ? 1 : 0]; f.classList.add('open'); const d = f.querySelector('input[type="date"]'); if (!d.value) d.value = new Date().toLocaleDateString('en-CA'); }
     setTimeout(sync, 0);
   });
