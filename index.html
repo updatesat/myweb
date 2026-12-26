@@ -2,142 +2,122 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DAILY CLOSING | Professional Accounting</title>
     
     <link rel="manifest" href="manifest.json">
 
     <style>
         :root {
-            --primary: #0f172a;
-            --primary-hover: #1e293b;
-            --secondary: #64748b;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --bg: #f8fafc;
+            --primary: #111111;
+            --primary-hover: #333333;
+            --secondary: #555555;
+            --success: #0b7a3e;
+            --warning: #b36b00;
+            --danger: #b30000;
+            --bg: #f4f4f4;
             --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --whatsapp: #10b981;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-            --radius: 12px;
-            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --border: #cccccc;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --whatsapp: #0b7a3e;
         }
 
         [data-theme="dark"] {
-            --primary: #f8fafc;
-            --primary-hover: #e2e8f0;
+            --primary: #e2e8f0;
+            --primary-hover: #cbd5e1;
             --secondary: #94a3b8;
-            --success: #34d399;
+            --success: #22c55e;
             --warning: #fbbf24;
             --danger: #f87171;
-            --bg: #090d16;
-            --card-bg: #111827;
-            --border: #1f2937;
-            --text-main: #f9fafb;
-            --text-muted: #9ca3af;
-            --whatsapp: #34d399;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-        }
-
-        *, *:before, *:after {
-            box-sizing: border-box;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --whatsapp: #22c55e;
         }
 
         body, button, input, select, table, th, td, label, h1, h2, h3, p {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
-            -webkit-tap-highlight-color: transparent;
+            font-family: 'Times New Roman', Times, serif !important;
         }
 
         body {
             margin: 0;
-            padding: 12px;
-            padding-bottom: 84px; /* Space for bottom nav */
+            padding: 24px;
             background-color: var(--bg);
             color: var(--text-main);
-            font-size: 14px;
-            width: 100vw;
-            max-width: 100vw;
-            overflow-x: hidden;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            font-size: 15px;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        .main-content, .bottom-nav {
-            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        .main-content, .sidebar {
+            animation: fadeIn 0.2s ease-out forwards;
         }
 
         /* --- TOAST NOTIFICATIONS --- */
         #toastContainer {
             position: fixed;
-            bottom: 85px;
-            left: 50%;
-            transform: translateX(-50%);
+            bottom: 24px;
+            left: 24px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
             z-index: 10000;
             pointer-events: none;
-            width: 90%;
-            max-width: 360px;
-            align-items: center;
         }
         .toast {
             background: var(--primary);
             color: var(--bg);
-            padding: 12px 18px;
-            border-radius: var(--radius);
+            padding: 10px 18px;
+            border-radius: 4px;
             font-size: 0.9rem;
-            font-weight: 500;
-            box-shadow: var(--shadow);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             opacity: 0;
-            transform: translateY(12px) scale(0.95);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
             pointer-events: auto;
-            text-align: center;
-            width: 100%;
         }
         .toast.show {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
         }
+
+        .day-closed { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:10001; pointer-events:none; }
+        .day-closed div { background:var(--card-bg); color:var(--text-main); border:2px solid var(--success); border-radius:16px; padding:24px 40px; text-align:center; font-size:1.4rem; animation:pop .4s ease-out; }
+        .day-closed span { display:block; font-size:3.5rem; color:var(--success); }
+        .day-closed small { display:block; font-size:0.9rem; }
+        @keyframes pop { from { transform:scale(.5); opacity:0; } 70% { transform:scale(1.08); } to { transform:scale(1); opacity:1; } }
 
         /* --- LOGIN PAGE --- */
         #homePageWrapper {
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
-            background: var(--bg);
+            background: #111111;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            padding: 16px;
         }
         .home-card {
             background: var(--card-bg);
-            padding: 32px 24px;
-            border-radius: 20px;
-            box-shadow: var(--shadow);
+            padding: 36px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             text-align: center;
-            width: 100%;
-            max-width: 380px; 
+            width: 380px; 
             border: 1px solid var(--border);
-            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .home-card h1 {
             margin-top: 0;
             color: var(--text-main);
             font-size: 1.6rem;
-            font-weight: 700;
             margin-bottom: 6px;
-            letter-spacing: -0.5px;
         }
         .home-card p {
             color: var(--text-muted);
@@ -147,35 +127,31 @@
         .home-card input[type="email"],
         .home-card input[type="password"] {
             width: 100%;
-            padding: 12px 16px;
+            padding: 10px 12px;
             margin-bottom: 14px;
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            font-size: 16px;
-            background: var(--bg);
-            color: var(--text-main);
+            border-radius: 3px;
+            font-size: 1rem;
+            box-sizing: border-box;
             outline: none;
-            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--text-main);
         }
         .home-card input:focus { 
-            border-color: var(--success); 
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+            border-color: var(--primary); 
         }
         
         .remember-row {
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-size: 0.9rem;
             color: var(--secondary);
         }
         .remember-row input[type="checkbox"] {
             margin-right: 8px;
-            width: 16px;
-            height: 16px;
             cursor: pointer;
-            accent-color: var(--success);
         }
         .remember-row label {
             cursor: pointer;
@@ -184,112 +160,63 @@
         
         .home-btn {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             font-size: 1rem;
-            border-radius: var(--radius);
+            border-radius: 3px;
             background: var(--primary);
             color: var(--bg);
             border: none;
             cursor: pointer;
-            font-weight: 600;
-            transition: var(--transition);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-weight: bold;
         }
-        .home-btn:active {
-            transform: scale(0.98);
+        .home-btn:hover {
+            opacity: 0.9;
         }
 
         .auth-error {
             color: var(--danger);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             margin-top: 10px;
             display: none;
-            font-weight: 500;
         }
 
         /* --- BOTTOM RIGHT ACTIONS --- */
         .bottom-right-actions {
             position: absolute;
-            bottom: 20px;
-            right: 20px;
+            bottom: 24px;
+            right: 24px;
             display: flex;
-            gap: 8px;
+            gap: 10px;
         }
         .bottom-right-actions .btn {
-            background: var(--card-bg);
-            color: var(--text-main) !important;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff !important;
             padding: 8px 14px;
-            font-size: 0.85rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+        .bottom-right-actions .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
         }
 
-        /* --- BOTTOM NAVIGATION BAR --- */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: var(--card-bg);
-            border-top: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            z-index: 1000;
-            backdrop-filter: blur(12px);
-            background-color: var(--card-bg);
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
-            padding: 4px 6px;
-        }
-        .nav-tab-btn {
-            background: transparent;
-            border: none;
-            padding: 8px 4px;
-            color: var(--text-muted);
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            border-radius: var(--radius);
-            transition: var(--transition);
-        }
-        .nav-tab-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-            transition: var(--transition);
-        }
-        .nav-tab-btn.active {
-            color: var(--success);
-            background: rgba(16, 185, 129, 0.08);
-        }
-        .nav-tab-btn.active svg {
-            transform: translateY(-1px);
-        }
-
-        /* Workspace Container - Strict Mobile Fit */
         .container {
-            max-width: 100%;
+            max-width: 1400px;
             width: 100%;
             margin: 0 auto;
             background: var(--card-bg);
-            padding: 16px;
-            border-radius: var(--radius);
+            padding: 24px 28px;
+            border-radius: 6px;
             border: 1px solid var(--border);
             position: relative;
-            box-shadow: var(--shadow);
-            overflow-x: hidden;
+            box-sizing: border-box;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
 
         .app-title-box {
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-            margin-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 14px;
+            margin-bottom: 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -297,185 +224,172 @@
         .app-title-box h1 {
             color: var(--text-main);
             margin: 0;
-            font-size: 1.15rem;
-            font-weight: 700;
-            letter-spacing: -0.3px;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         
         .header-actions {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             align-items: center;
         }
 
         .layout-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            align-items: stretch;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+            align-items: start;
         }
 
-        /* --- REDESIGNED LEDGER ACCOUNTS IN LIST VIEW --- */
-        .borrower-selector-container {
+        .sidebar {
             background: var(--card-bg);
-            padding: 14px;
-            border-radius: var(--radius);
+            padding: 16px;
+            border-radius: 4px;
             border: 1px solid var(--border);
-            margin-bottom: 4px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
         }
-        .borrower-selector-container h3 {
+        .sidebar h3 {
             margin-top: 0;
             color: var(--text-muted);
             font-size: 0.75rem;
             text-transform: uppercase;
             margin-bottom: 10px;
-            letter-spacing: 0.8px;
-            font-weight: 700;
+            letter-spacing: 0.5px;
         }
-        
-        /* VERTICAL LIST VIEW CONTAINER */
         .borrower-selector {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin-bottom: 12px;
-            max-height: 280px;
+            gap: 6px;
+            max-height: 380px;
             overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            padding-right: 2px;
+            margin-bottom: 14px;
+            padding-right: 4px;
         }
 
         .btn-tab {
-            background-color: var(--bg);
+            background-color: transparent;
             color: var(--text-main);
-            padding: 12px 14px;
+            padding: 9px 12px;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 3px;
             cursor: pointer;
             font-size: 0.95rem;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr auto;
             align-items: center;
-            justify-content: space-between;
-            width: 100%;
             text-align: left;
-            transition: var(--transition);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            width: 100%;
+            box-sizing: border-box;
+            word-break: break-word;
         }
         .btn-tab:hover { 
-            border-color: var(--secondary);
-            background: var(--card-bg);
+            background-color: var(--border); 
         }
         .btn-tab.active {
-            background: var(--primary);
+            background-color: var(--primary);
             color: var(--bg);
             border-color: var(--primary);
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-weight: bold;
         }
         .btn-tab.active .account-bal {
             color: var(--bg);
-            opacity: 0.9;
         }
         .account-bal {
             font-size: 0.9rem;
-            font-weight: 600;
             color: var(--danger);
             text-align: right;
+            padding-left: 10px;
             white-space: nowrap;
-        }
-        .btn-tab.active .account-bal {
-            color: #fff;
         }
 
         .sidebar-totals-box {
-            background: var(--bg);
+            background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            border-radius: 4px;
+            padding: 12px;
+            margin-top: 12px;
         }
         .sidebar-totals-box label {
+            display: block;
             font-size: 0.75rem;
             color: var(--text-muted);
             text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.5px;
         }
         .sidebar-totals-box .value {
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-size: 1.2rem;
+            font-weight: bold;
             color: var(--danger);
+            margin-top: 3px;
         }
         
         .main-content {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            min-width: 0;
+            gap: 16px;
         }
 
         .btn {
-            padding: 9px 14px;
+            padding: 7px 14px;
             border: 1px solid var(--border);
-            border-radius: var(--radius);
+            border-radius: 3px;
             cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
+            font-size: 0.95rem;
             background: var(--card-bg);
             color: var(--text-main);
-            transition: var(--transition);
+        }
+        .btn:active { opacity: 0.8; }
+
+        .btn-nav {
+            background-color: var(--card-bg);
+            color: var(--secondary);
+            text-align: left;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 6px;
+        }
+        .btn-nav:hover { background-color: var(--border); color: var(--text-main); }
+        .btn-nav.active {
+            background-color: var(--primary);
+            color: var(--bg);
+            border-color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .btn-action { background-color: var(--primary); color: var(--bg); border-color: var(--primary); }
+        .btn-action:hover { opacity: 0.9; }
+        
+        .btn-warning { background-color: var(--card-bg); color: var(--warning); border-color: var(--warning); }
+        .btn-danger { background-color: var(--card-bg); color: var(--danger); border-color: var(--danger); }
+        .btn-success { background-color: var(--success); color: #fff; border-color: var(--success); }
+        .btn-whatsapp { background-color: var(--card-bg); color: var(--whatsapp); border-color: var(--whatsapp); }
+
+        .btn-icon {
+            width: 34px;
+            height: 34px;
+            padding: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-        }
-        .btn:active { transform: scale(0.97); }
-        
-        .btn-action { background-color: var(--success); color: #fff; border-color: var(--success); font-weight: 600; }
-        .btn-action:hover { opacity: 0.95; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
-        
-        .btn-warning { background-color: transparent; color: var(--warning); border-color: var(--border); }
-        .btn-warning:hover { background: rgba(245, 158, 11, 0.08); border-color: var(--warning); }
-        
-        .btn-danger { background-color: transparent; color: var(--danger); border-color: var(--border); }
-        .btn-danger:hover { background: rgba(239, 68, 68, 0.08); border-color: var(--danger); }
-        
-        .btn-success { background-color: var(--success); color: #fff; border-color: var(--success); }
-        .btn-whatsapp { background-color: rgba(16, 185, 129, 0.1); color: var(--whatsapp); border-color: rgba(16, 185, 129, 0.3); }
-        .btn-whatsapp:hover { background: rgba(16, 185, 129, 0.2); }
-
-        .btn-icon {
-            width: 36px;
-            height: 36px;
-            padding: 0;
-            flex-shrink: 0;
-            border-radius: 10px;
         }
         .btn-icon svg {
-            width: 16px;
-            height: 16px;
+            width: 15px;
+            height: 15px;
             fill: currentColor;
         }
         
         .summary-card {
-            background: var(--bg);
-            padding: 12px 16px;
-            border-radius: var(--radius);
+            background: var(--card-bg);
+            padding: 14px 20px;
+            border-radius: 4px;
             border: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.9rem;
-            gap: 8px;
-            flex-wrap: wrap;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            font-size: 1.05rem;
         }
         .summary-card span {
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-size: 1.3rem;
+            font-weight: bold;
             color: var(--text-main);
         }
 
@@ -483,105 +397,92 @@
             cursor: pointer;
             text-decoration: underline dotted;
             text-underline-offset: 4px;
-            color: var(--success);
-            font-weight: 700;
         }
         #activeBorrowerName:hover {
-            opacity: 0.8;
+            opacity: 0.7;
         }
 
-        form, #staffTransactionForm {
+        form {
             display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-columns: 160px 1fr 140px 140px auto;
             gap: 10px;
             background: var(--card-bg);
-            padding: 14px;
-            border-radius: var(--radius);
+            padding: 16px;
+            border-radius: 4px;
             border: 1px solid var(--border);
             align-items: end;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
         }
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
         }
         input, select {
-            padding: 10px 12px;
+            padding: 7px 10px;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 3px;
             width: 100%;
-            font-size: 16px; /* Prevents auto-zoom on mobile */
-            background: var(--bg);
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            background: var(--card-bg);
             outline: none;
             color: var(--text-main);
-            transition: var(--transition);
         }
         input:focus, select:focus { 
-            border-color: var(--success);
-            background: var(--card-bg);
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+            border-color: var(--primary);
         }
 
         .filter-bar {
             display: flex;
-            gap: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
             align-items: center;
             background: var(--card-bg);
-            padding: 12px;
-            border-radius: var(--radius);
+            padding: 12px 16px;
+            border-radius: 4px;
             border: 1px solid var(--border);
-            flex-wrap: wrap;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         }
         .filter-bar input[type="date"] {
-            width: 135px;
-            padding: 8px;
+            width: 150px;
+            padding: 6px 8px;
         }
         
         .table-container {
             background: var(--card-bg);
-            border-radius: var(--radius);
+            border-radius: 4px;
             border: 1px solid var(--border);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            max-width: 100%;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            overflow: hidden;
         }
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 520px;
         }
         th, td {
-            padding: 10px 12px;
+            padding: 10px 16px;
             border-bottom: 1px solid var(--border);
             text-align: left;
-            font-size: 0.85rem;
+            font-size: 0.95rem;
             color: var(--text-main);
         }
         th { 
-            background-color: var(--bg); 
-            font-weight: 700;
+            background-color: var(--card-bg); 
+            font-weight: bold;
             color: var(--text-muted);
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
         }
         tbody tr:hover {
-            background-color: var(--bg);
+            background-color: var(--border);
         }
-        .type-borrowed { color: var(--danger); font-weight: 600; }
-        .type-returned { color: var(--success); font-weight: 600; }
+        .type-borrowed { color: var(--danger); font-weight: bold; }
+        .type-returned { color: var(--success); font-weight: bold; }
         .actions-cell { display: flex; gap: 6px; }
         
         .toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 4px;
         }
         .toolbar-left { display: flex; gap: 8px; align-items: center; }
         
@@ -589,69 +490,55 @@
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.6);
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            padding: 16px;
-            backdrop-filter: blur(4px);
-            animation: fadeIn 0.2s ease;
         }
         .modal-content {
             background: var(--card-bg);
-            padding: 22px 18px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 360px;
+            padding: 24px;
+            border-radius: 4px;
+            width: 380px;
             border: 1px solid var(--border);
             color: var(--text-main);
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .modal-content h3 {
             margin-top: 0;
             font-size: 1.15rem;
-            font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .modal-actions {
             display: flex;
             justify-content: flex-end;
             gap: 8px;
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
         .denom-grid {
             display: grid;
-            grid-template-columns: 50px 1fr 95px;
-            gap: 8px;
+            grid-template-columns: 60px 1fr 100px;
+            gap: 6px;
             align-items: center;
             margin-top: 6px;
         }
         .denom-grid input {
-            padding: 8px;
+            padding: 6px 8px;
         }
-        .denom-total { text-align: right; font-weight: 600; font-size: 0.9rem; }
+        .denom-total { text-align: right; font-weight: bold; font-size: 0.9rem; }
 
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 4px;
+            gap: 14px;
+            margin-bottom: 16px;
         }
         .dash-card {
             background: var(--card-bg);
-            padding: 12px 14px;
-            border-radius: var(--radius);
+            padding: 16px;
+            border-radius: 4px;
             border: 1px solid var(--border);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-            transition: var(--transition);
-        }
-        .dash-card:hover {
-            border-color: var(--secondary);
         }
         .dash-card label {
             display: block;
@@ -659,95 +546,56 @@
             color: var(--text-muted);
             margin-bottom: 6px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 700;
+            letter-spacing: 0.4px;
         }
         .dash-card .value {
-            font-size: 1.15rem;
-            font-weight: 700;
+            font-size: 1.3rem;
+            font-weight: bold;
             color: var(--text-main);
         }
         .dash-card-closing {
             background: var(--card-bg);
-            border-color: var(--success);
+            border-color: var(--primary);
             grid-column: span 4;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
         }
         .cash-input-group { display: flex; gap: 8px; }
 
-        /* --- STAFF ADVANCE SECTION --- */
         .staff-section {
             background: var(--card-bg);
-            padding: 14px;
-            border-radius: var(--radius);
+            padding: 16px;
+            border-radius: 4px;
             border: 1px solid var(--border);
-            margin-bottom: 4px;
+            margin-bottom: 16px;
             width: 100%;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
         #staffSelectorTabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
             max-height: 120px;
             overflow-y: auto;
             overflow-x: hidden;
             margin-bottom: 12px;
-            padding: 2px 0;
-            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
         }
 
-        #staffSelectorTabs .staff-tab-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            font-size: 0.85rem;
-            cursor: pointer;
+        #staffSelectorTabs .btn {
+            flex: 0 1 auto;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
             white-space: nowrap;
-            transition: var(--transition);
-            font-weight: 500;
-        }
-        #staffSelectorTabs .staff-tab-pill:hover {
-            border-color: var(--success);
-        }
-        #staffSelectorTabs .staff-tab-pill.active {
-            background: var(--success);
-            color: #fff;
-            border-color: var(--success);
-            font-weight: 600;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
-        }
-
-        .staff-info-bar {
-            background: var(--bg);
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
-            flex-wrap: wrap;
-            gap: 8px;
         }
 
         .history-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 14px;
-            margin-bottom: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-            transition: var(--transition);
-        }
-        .history-card:hover {
-            border-color: var(--secondary);
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 12px;
         }
         .history-card-header {
             display: flex;
@@ -758,117 +606,232 @@
             margin-bottom: 10px;
         }
 
-        /* --- MOBILE MEDIA QUERIES --- */
-        @media (max-width: 900px) {
-            .dashboard-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .dash-card-closing {
-                grid-column: span 2;
-            }
-        }
-
-        @media (max-width: 768px) {
-            form, #staffTransactionForm {
-                grid-template-columns: 1fr 1fr;
-            }
-            form .form-group:nth-child(2), 
-            #staffTransactionForm .form-group:nth-child(2) {
-                grid-column: span 2;
-            }
-            form button[type="submit"], 
-            #staffTransactionForm button[type="submit"] {
-                grid-column: span 2;
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 6px;
-                padding-bottom: 80px;
-            }
-            .container {
-                padding: 12px;
-                border-radius: 10px;
-            }
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
-            .dash-card-closing {
-                grid-column: span 1;
-            }
-            .history-card > div[style*="grid-template-columns"] {
-                grid-template-columns: repeat(2, 1fr) !important;
-            }
-            .staff-info-bar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .staff-info-bar > div:last-child {
-                width: 100%;
-                display: flex;
-                justify-content: flex-end;
-            }
-        }
-
         /* --- PRINT STYLES --- */
-        #printStatementSheet {
+        #printStatementSheet,
+        #printDaySummarySheet {
             display: none;
         }
 
         @media print {
-            #homePageWrapper, .bottom-nav, form, .filter-bar, .toolbar, .actions-cell, th:last-child, .print-hide, button, .app-title-box, .summary-card, .table-container {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+
+            #homePageWrapper, .sidebar, form, .filter-bar, .toolbar, .actions-cell, th:last-child, .print-hide, button, .app-title-box, .summary-card, .table-container, .dashboard-grid, .staff-section, #historyListContainer {
                 display: none !important;
             }
             .layout-wrapper { display: block; }
-            body { padding: 0; background: none; color: #000 !important; width: auto; max-width: none; }
+            body { padding: 0; background: none; color: #000 !important; font-size: 13px; }
             .container { box-shadow: none; max-width: 100%; padding: 0; border: none; background: none; }
-            
-            #printStatementSheet {
+
+            body.printing-day-summary #printStatementSheet {
+                display: none !important;
+            }
+            body.printing-day-summary #printDaySummarySheet {
                 display: block !important;
                 width: 100%;
                 background: #fff;
                 color: #000;
             }
+
+            body:not(.printing-day-summary) #printDaySummarySheet {
+                display: none !important;
+            }
+            body:not(.printing-day-summary) #printStatementSheet {
+                display: block !important;
+                width: 100%;
+                background: #fff;
+                color: #000;
+            }
+
             .print-header {
                 text-align: center;
                 border-bottom: 2px solid #000;
-                padding-bottom: 10px;
-                margin-bottom: 15px;
+                padding-bottom: 8px;
+                margin-bottom: 12px;
             }
-            .print-header h2 { margin: 0; font-size: 1.4rem; text-transform: uppercase; }
-            .print-header p { margin: 4px 0 0; font-size: 0.95rem; }
+            .print-header h2 {
+                margin: 0;
+                font-size: 1.35rem;
+                text-transform: uppercase;
+                letter-spacing: 0.6px;
+            }
+            .print-header p {
+                margin: 3px 0 0;
+                font-size: 0.9rem;
+                color: #222;
+            }
             .print-meta {
                 display: flex;
                 justify-content: space-between;
-                margin-bottom: 15px;
-                font-size: 1rem;
-                font-weight: bold;
+                align-items: center;
+                margin-bottom: 14px;
+                padding: 6px 10px;
+                background: #f5f5f5 !important;
+                border: 1px solid #333;
+                font-size: 0.92rem;
             }
+            .print-section-title {
+                margin: 14px 0 6px;
+                padding: 4px 6px;
+                font-size: 0.85rem;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+                background: #e9e9e9 !important;
+                border: 1px solid #333;
+                border-bottom: 1.5px solid #000;
+                break-after: avoid;
+            }
+            .print-summary-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+                table-layout: fixed;
+            }
+            .print-summary-table th,
+            .print-summary-table td {
+                border: 1px solid #444;
+                padding: 6px 10px;
+                font-size: 0.88rem;
+                color: #000;
+                vertical-align: middle;
+                font-variant-numeric: tabular-nums;
+            }
+            .print-summary-table th {
+                background: #f3f3f3 !important;
+                text-align: left;
+                font-weight: bold;
+                width: 28%;
+            }
+            .print-summary-table td.num-val {
+                text-align: right;
+                width: 22%;
+                font-weight: 600;
+            }
+            .print-summary-table tr.closing-highlight td,
+            .print-summary-table tr.closing-highlight th {
+                background: #efefef !important;
+                font-size: 0.96rem;
+                font-weight: bold;
+                border-top: 1.5px solid #000;
+                border-bottom: 1.5px solid #000;
+            }
+
             .print-table {
                 width: 100%;
                 border-collapse: collapse;
-                margin-bottom: 20px;
+                margin-bottom: 14px;
+                table-layout: fixed;
             }
             .print-table th, .print-table td {
-                border: 1px solid #333;
-                padding: 8px 10px;
-                font-size: 0.9rem;
+                border: 1px solid #444;
+                padding: 6px 10px;
+                font-size: 0.88rem;
                 color: #000;
-                text-align: left;
+                vertical-align: middle;
+                word-wrap: break-word;
+                font-variant-numeric: tabular-nums;
+            }
+            .print-table tr {
+                break-inside: avoid;
             }
             .print-table th {
-                background: #eee !important;
+                background: #f3f3f3 !important;
                 text-transform: uppercase;
-                font-size: 0.75rem;
+                font-size: 0.76rem;
+                font-weight: bold;
             }
+            .print-table th.col-right,
+            .print-table td.col-right {
+                text-align: right;
+            }
+            .print-table th.col-center,
+            .print-table td.col-center {
+                text-align: center;
+            }
+            .print-table tr.total-row td {
+                background: #f0f0f0 !important;
+                font-weight: bold;
+                border-top: 1.5px solid #000;
+                border-bottom: 1.5px solid #000;
+            }
+
             .print-footer {
                 display: flex;
                 justify-content: space-between;
-                margin-top: 40px;
-                font-size: 0.95rem;
+                align-items: flex-end;
+                margin-top: 28px;
+                padding-top: 10px;
+                border-top: 1px dashed #666;
+                font-size: 0.92rem;
+                break-inside: avoid;
             }
+        }
+    
+        /* --- NEW UI LAYOUT (screen only; printing unchanged) --- */
+        @media screen {
+            :root { --primary:#1d4ed8; --primary-hover:#1e40af; --bg:#eef1f6; --border:#d8dee9; --text-main:#172033; --text-muted:#5b6579; }
+            [data-theme="dark"] { --primary:#7aa2ff; --primary-hover:#a5c0ff; --bg:#0f172a; --border:#334155; --text-main:#f8fafc; --text-muted:#94a3b8; }
+            body, button, input, select, table, th, td, label, h1, h2, h3, p { font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif !important; }
+            body { padding:0; }
+            #mainAppContainer.container { max-width:none; width:100%; margin:0; padding:0; border:0; border-radius:0; box-shadow:none; background:var(--bg); }
+            .app-title-box { position:sticky; top:0; z-index:100; display:flex; justify-content:space-between; align-items:center; margin:0; padding:12px 24px; background:var(--card-bg); border-bottom:1px solid var(--border); }
+            .app-title-box h1 { margin:0; font-size:1.25rem; }
+            .layout-wrapper { grid-template-columns:240px minmax(0,1fr); gap:20px; padding:20px; align-items:start; }
+            .sidebar { position:sticky; top:84px; max-height:calc(100vh - 104px); overflow-y:auto; background:#16213a; border:0; border-radius:12px; color:#e8edf7; }
+            .sidebar h3 { color:#aab6cf; }
+            .sidebar .btn-nav { display:block; text-align:left; padding:11px 14px; border:0; border-radius:8px; background:transparent; color:#dbe3f3; }
+            .sidebar .btn-nav:hover { background:#24324f; }
+            .sidebar .btn-nav.active { background:#2f6bed; color:#fff; }
+            .sidebar-totals-box { background:#24324f; border:0; border-radius:10px; }
+            .sidebar-totals-box label { color:#aab6cf; }
+            .sidebar-totals-box .value { color:#ffb4b4; }
+            .summary-card, .dash-card, .table-container, .staff-section, .main-content form, .filter-bar { border-radius:12px; border-color:var(--border); }
+            .dashboard-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+            .dash-card { background:var(--card-bg); }
+            .dash-card .value { font-size:1.45rem; font-variant-numeric:tabular-nums; }
+            input, select { border-radius:8px !important; min-height:36px; }
+            input[type="checkbox"] { min-height:0; }
+            .btn, .home-btn { border-radius:8px; }
+            th, td { padding:11px 12px; }
+            td { font-variant-numeric:tabular-nums; }
+            .table-container { overflow-x:auto; }
+            button:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+            #homePageWrapper { background:#16213a; }
+            .home-card { border-radius:16px; max-width:calc(100vw - 32px); box-sizing:border-box; }
+        }
+        @media screen and (max-width:800px) {
+            .app-title-box { padding:10px 14px; }
+            .layout-wrapper { grid-template-columns:minmax(0,1fr); padding:12px; }
+            .sidebar { position:static; max-height:none; }
+        }
+    
+        /* --- TOP MENU BAR + BALANCE COLOURS --- */
+        @media screen {
+            .layout-wrapper { grid-template-columns:minmax(0,1fr); gap:14px; }
+            .sidebar { position:static; max-height:none; overflow:visible; display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 14px; background:var(--card-bg); border:1px solid var(--border); color:var(--text-main); }
+            .sidebar > h3 { display:none; }
+            .sidebar .btn-nav { width:auto !important; margin:0 !important; color:var(--text-main); }
+            .sidebar .btn-nav:hover { background:var(--bg); }
+            .sidebar .btn-nav.active { background:var(--primary); color:var(--bg); }
+            .sidebar-totals-box { order:1; margin:0 0 0 auto; padding:6px 14px; background:var(--bg); display:flex; gap:10px; align-items:center; }
+            .sidebar-totals-box label { color:var(--text-muted); }
+            .sidebar-totals-box .value { margin:0; }
+            #ledgersSection { order:2; flex-basis:100%; margin:4px 0 0 !important; padding-top:10px; border-top:1px solid var(--border); }
+            #ledgersSection h3 { display:none; }
+            .borrower-selector { flex-direction:row; flex-wrap:wrap; max-height:150px; margin-bottom:8px; }
+            .borrower-selector .btn-tab { width:auto; border-radius:8px; }
+            #ledgersSection > .btn { width:auto !important; }
+            .btn-tab.active .account-bal { background:var(--card-bg); border-radius:5px; padding:1px 6px; margin-left:8px; }
+            .borrower-selector { flex-direction:column; flex-wrap:nowrap; max-height:none; }
+            .borrower-selector .btn-tab { width:100%; padding:12px 16px; }
+            .bal-pos { color:#006400 !important; }
+            .bal-neg { color:#8b0000 !important; }
+            .bal-zero { color:var(--text-muted) !important; }
+            [data-theme="dark"] .bal-pos { color:#4ade80 !important; }
+            [data-theme="dark"] .bal-neg { color:#f87171 !important; }
         }
     </style>
 </head>
@@ -881,15 +844,15 @@
 <div id="homePageWrapper">
     <div class="home-card">
         <h1>Daily Closing</h1>
-        <p>Professional Admin Login</p>
+        <p>Admin Login</p>
         
-        <form onsubmit="loginApp(event)" style="background: transparent; border: none; padding: 0; display: block; box-shadow: none;">
-            <input type="email" id="authEmailInput" placeholder="Email Address" required>
+        <form onsubmit="loginApp(event)" style="background: transparent; border: none; padding: 0; display: block;">
+            <input type="email" id="authEmailInput" placeholder="Email" required>
             <input type="password" id="authPasswordInput" placeholder="Password" required>
             
             <div class="remember-row">
                 <input type="checkbox" id="rememberMe">
-                <label for="rememberMe">Remember Session</label>
+                <label for="rememberMe">Remember</label>
             </div>
 
             <button type="submit" class="home-btn">Sign In</button>
@@ -898,11 +861,6 @@
         <div id="authErrorMsg" class="auth-error">Invalid login credentials.</div>
     </div>
 
-    <div class="bottom-right-actions">
-        <button class="btn" onclick="exportJSON()">Backup</button>
-        <input type="file" id="appBackupInput" accept=".json" style="display: none;" onchange="importJSON(event)">
-        <button class="btn" onclick="document.getElementById('appBackupInput').click()">Restore</button>
-    </div>
 </div>
 
 <!-- Main App Workspace -->
@@ -910,24 +868,45 @@
     <div class="app-title-box">
         <h1>Daily Closing System</h1>
         <div class="header-actions">
-            <button class="btn btn-icon" onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Dark/Light Mode">🌙</button>
-            <button class="btn btn-danger" style="font-size: 0.8rem; padding: 6px 12px;" onclick="logoutApp()">Sign Out</button>
+            <button type="button" class="btn" onclick="exportJSON()">Backup</button>
+            <input type="file" id="appBackupInput" accept=".json" style="display:none;" onchange="importJSON(event)">
+            <button type="button" class="btn" onclick="document.getElementById('appBackupInput').click()">Restore</button>
+            <button type="button" class="btn" onclick="toggleTheme()" id="themeToggleBtn" title="Toggle Dark/Light Mode">🌙</button>
+            <button type="button" class="btn btn-danger" style="font-size: 0.85rem; padding: 6px 14px;" onclick="logoutApp()">Sign Out</button>
         </div>
     </div>
 
     <div class="layout-wrapper">
-        <main class="main-content" id="ledgerView" style="display: none;">
-            <div class="borrower-selector-container">
-                <h3>Ledger Accounts (List View)</h3>
-                <!-- Redesigned Vertical List View for Ledger Accounts -->
-                <div class="borrower-selector" id="borrowerList"></div>
-                <button class="btn btn-action" style="width: 100%; margin-top: 6px;" onclick="openAddAccountModal()">+ Add New Account</button>
-                <div class="sidebar-totals-box" style="margin-top: 10px;">
-                    <label>Total Combined Balance</label>
-                    <div class="value" id="sidebarGrandTotal">₹0.00</div>
-                </div>
-            </div>
+        <aside class="sidebar">
+            <h3>Menu</h3>
+            <button type="button" class="btn btn-nav active" id="nav-dashboard" style="width: 100%; margin-bottom: 6px;" onclick="switchTab('dashboard')">Dashboard</button>
+            <button type="button" class="btn btn-nav" id="nav-ledgers" style="width: 100%; margin-bottom: 6px;" onclick="switchTab('ledgers')">Ledgers</button>
+            <button type="button" class="btn btn-nav" id="nav-staff" style="width: 100%; margin-bottom: 6px;" onclick="switchTab('staff')">Staff</button>
+            <button type="button" class="btn btn-nav" id="nav-history" style="width: 100%; margin-bottom: 12px;" onclick="switchTab('history')">History</button>
+            <button type="button" class="btn-nav" onclick="openRecycleBin()">Recycle Bin</button>
+            <span id="statementTab" style="display:none;">
+                <button type="button" class="btn-nav" id="nav-statement" onclick="switchBorrower(this.textContent)"></button>
+                <button type="button" class="btn-nav" title="Close statement" onclick="closeStatement()">×</button>
+            </span>
 
+            <div id="ledgersSection" style="display: none; margin-top: 14px;">
+                <h3>Accounts</h3>
+                <div id="monthSummary" style="margin-bottom:10px;">
+                    <input type="month" id="summaryMonth" aria-label="Summary month" onchange="updateMonthSummary()">
+                    <strong id="summaryText"></strong>
+                </div>
+                <input type="search" id="accountSearch" placeholder="Search accounts" oninput="filterAccounts()" style="width:100%; margin-bottom:8px;">
+                <div class="borrower-selector" id="borrowerList"></div>
+                <button type="button" class="btn btn-action" style="width: 100%; margin-top: 6px;" onclick="openAddAccountModal()">+ Add Account</button>
+            </div>
+            
+            <div class="sidebar-totals-box">
+                <label>Total Balance</label>
+                <div class="value" id="sidebarGrandTotal">₹0.00</div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="ledgerView" style="display: none;">
             <div class="summary-card">
                 <div>Account: <strong id="activeBorrowerName" onclick="renameActiveAccount()" title="Click to rename account">Jaleel</strong></div>
                 <div>Balance: <span id="totalBalance">₹0.00</span></div>
@@ -938,7 +917,7 @@
                     <input type="date" id="txDate" required>
                 </div>
                 <div class="form-group">
-                    <input type="text" id="txDesc" placeholder="Description / Narration" required>
+                    <input type="text" id="txDesc" placeholder="Description" required>
                 </div>
                 <div class="form-group">
                     <input type="number" id="txAmount" placeholder="Amount" step="0.01" min="0.01" required>
@@ -949,16 +928,16 @@
                         <option value="returned">Received</option>
                     </select>
                 </div>
-                <button type="submit" class="btn btn-action" style="height: 42px;">Add Entry</button>
+                <button type="submit" class="btn btn-action" style="height: 35px;">Add Entry</button>
             </form>
 
             <div class="filter-bar">
                 <input type="date" id="filterStartDate">
                 <span>to</span>
                 <input type="date" id="filterEndDate">
-                <button class="btn btn-action" style="padding: 8px 14px;" onclick="renderLedger()">Filter</button>
-                <button class="btn btn-warning" style="padding: 8px 14px;" onclick="clearFilters()">Reset</button>
-                <button class="btn btn-success" id="toggleOpeningBalBtn" style="padding: 8px 14px;" onclick="toggleOpeningBalanceView()">Opening Bal: ON</button>
+                <button type="button" class="btn btn-action" style="padding: 6px 14px;" onclick="renderLedger()">Filter</button>
+                <button type="button" class="btn btn-warning" style="padding: 6px 14px;" onclick="clearFilters()">Reset</button>
+                <button type="button" class="btn btn-success" id="toggleOpeningBalBtn" style="padding: 6px 14px;" onclick="toggleOpeningBalanceView()">Opening Bal: ON</button>
             </div>
 
             <div class="table-container">
@@ -979,23 +958,28 @@
 
             <div class="toolbar">
                 <div class="toolbar-left">
-                    <button class="btn btn-action btn-icon" onclick="printLedgerStatement()" title="Print Statement">
+                    <button type="button" class="btn btn-action btn-icon" onclick="printLedgerStatement()" title="Print Statement">
                         <svg viewBox="0 0 24 24"><path d="M18 3H6v4h12M19 8H5a3 3 0 0 0-3 3v6h4v4h12v-4h4v-6a3 3 0 0 0-3-3m-3 11H8v-5h8m3-7a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
                     </button>
-                    <button class="btn btn-whatsapp btn-icon" onclick="sendWhatsAppStatement()" title="WhatsApp">
+                    <button type="button" class="btn btn-whatsapp btn-icon" onclick="sendWhatsAppStatement()" title="WhatsApp">
                         <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
                     </button>
                 </div>
-                <button class="btn btn-danger" style="font-size: 0.85rem; padding: 8px 14px;" onclick="deleteCurrentAccount()">Delete Account</button>
+                <button type="button" class="btn btn-danger" style="font-size: 0.85rem;" onclick="deleteCurrentAccount()">Delete Account</button>
             </div>
         </main>
 
         <main class="main-content" id="dashboardView">
             <div class="summary-card">
                 <div>Dashboard Overview</div>
-                <button class="btn btn-success btn-icon" onclick="saveCurrentDayHistory()" title="Save Day History">
-                    <svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7l-4-4m-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10v4Z"/></svg>
-                </button>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" class="btn btn-action" style="font-size: 0.85rem; padding: 6px 12px;" onclick="printWholeDaySummary()" title="Print Whole Day Summary">
+                        Print Day Summary
+                    </button>
+                    <button type="button" class="btn btn-success btn-icon" onclick="saveCurrentDayHistory()" title="Save Day History">
+                        <svg viewBox="0 0 24 24"><path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7l-4-4m-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10v4Z"/></svg>
+                    </button>
+                </div>
             </div>
 
             <div class="dashboard-grid">
@@ -1008,62 +992,65 @@
                     <div class="value" id="dashTotalStaffEntry" style="color: var(--warning);">₹0.00</div>
                 </div>
                 <div class="dash-card">
-                    <label>SBI</label>
-                    <input type="number" id="sbiInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: 600;">
-                </div>
-                <div class="dash-card">
-                    <label>Phone Pe</label>
-                    <input type="number" id="phonePeInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: 600;">
-                </div>
-                <div class="dash-card">
-                    <label>Owners Holdings</label>
-                    <input type="number" id="ownersHoldingsInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: 600;">
-                </div>
-                <div class="dash-card">
                     <label>Combined Outstanding</label>
                     <div class="value" id="dashCombinedOutstanding" style="color: var(--danger);">₹0.00</div>
                 </div>
                 <div class="dash-card">
+                    <label>SBI</label>
+                    <input type="number" id="sbiInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: bold;">
+                </div>
+                <div class="dash-card">
+                    <label>Phone Pe</label>
+                    <input type="number" id="phonePeInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: bold;">
+                </div>
+                <div class="dash-card">
+                    <label>Owners Holdings</label>
+                    <input type="number" id="ownersHoldingsInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: bold;">
+                </div>
+                <div class="dash-card">
                     <label>Day Closing</label>
-                    <input type="number" id="dayClosingInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: 600;">
+                    <input type="number" id="dayClosingInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: bold;">
                 </div>
                 <div class="dash-card">
                     <label>Cash in Shelf</label>
                     <div class="cash-input-group">
-                        <input type="number" id="cashInShelfInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: 600;">
-                        <button class="btn btn-warning" onclick="openDenomModal()">Denom</button>
+                        <input type="number" id="cashInShelfInput" placeholder="0.00" step="0.01" min="0" oninput="calculateClosingBalance()" style="font-weight: bold;">
+                        <button type="button" class="btn btn-warning" onclick="openDenomModal()">Denom</button>
                     </div>
                 </div>
                 <div class="dash-card dash-card-closing">
                     <label>Closing Balance</label>
-                    <div class="value" id="dashClosingBalance" style="color: var(--success);">₹0.00</div>
+                    <div class="value" id="dashClosingBalance">₹0.00</div>
                 </div>
             </div>
+
         </main>
 
-        <!-- Staff Advance & Salary Tracking Tab View -->
         <main class="main-content" id="staffView" style="display: none;">
-            <div class="summary-card">
-                <div>Staff Advance & Salary Tracking</div>
-                <button class="btn btn-action" style="font-size: 0.85rem; padding: 6px 12px;" onclick="openAddStaffModal()">+ Add Staff</button>
-            </div>
+            <!-- Staff Advance & Salary Tracking Module -->
+            <div class="staff-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h3 style="margin: 0; color: var(--text-main); font-size: 0.8rem; text-transform: uppercase;">Staff Advance & Salary Tracking</h3>
+                    <button type="button" class="btn btn-action" style="font-size: 0.8rem; padding: 4px 10px;" onclick="openAddStaffModal()">+ Add Staff</button>
+                </div>
 
-            <!-- Staff Floating Pills -->
-            <div class="staff-section" style="margin-bottom: 0;">
-                <div id="staffSelectorTabs"></div>
+                <!-- Staff Selector Tabs -->
+                <div id="staffSelectorTabs">
+                    <!-- Dynamically populated staff buttons -->
+                </div>
 
-                <div class="staff-info-bar">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; color: var(--secondary);">
                     <div>
-                        Active: <strong id="activeStaffName" style="color: var(--text-main);">None</strong> | 
-                        Bal: <strong id="activeStaffBalance" style="color: var(--danger);">₹0.00</strong>
+                        Active Staff: <strong id="activeStaffName" style="color: var(--text-main);">None</strong> | 
+                        Advance Balance: <strong id="activeStaffBalance" style="color: var(--danger);">₹0.00</strong>
                     </div>
                     <div style="display: flex; gap: 6px;">
-                        <button class="btn btn-warning" style="font-size: 0.75rem; padding: 4px 10px;" onclick="renameActiveStaff()">Rename</button>
-                        <button class="btn btn-danger" style="font-size: 0.75rem; padding: 4px 10px;" onclick="deleteActiveStaff()">Delete</button>
+                        <button type="button" class="btn btn-warning" style="font-size: 0.75rem; padding: 3px 8px;" onclick="renameActiveStaff()">Rename</button>
+                        <button type="button" class="btn btn-danger" style="font-size: 0.75rem; padding: 3px 8px;" onclick="deleteActiveStaff()">Delete Staff</button>
                     </div>
                 </div>
 
-                <form id="staffTransactionForm" onsubmit="addStaffTransaction(event)" style="box-shadow: none; margin-bottom: 12px;">
+                <form id="staffTransactionForm" onsubmit="addStaffTransaction(event)" style="grid-template-columns: 130px 1fr 120px 130px auto; margin-bottom: 12px;">
                     <div class="form-group">
                         <input type="date" id="staffTxDate" required>
                     </div>
@@ -1079,8 +1066,16 @@
                             <option value="repayment">Repayment/Salary Ded.</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-action" style="height: 42px;">Add Entry</button>
+                    <button type="submit" class="btn btn-action" style="height: 35px;">Add Entry</button>
                 </form>
+
+                <div class="filter-bar" id="staffFilterBar" style="margin-bottom: 12px;">
+                    <input type="date" id="staffFilterStartDate">
+                    <span>to</span>
+                    <input type="date" id="staffFilterEndDate">
+                    <button type="button" class="btn btn-action" style="padding: 6px 14px;" onclick="applyStaffFilter()">Filter</button>
+                    <button type="button" class="btn btn-warning" style="padding: 6px 14px;" onclick="clearStaffFilters()">Reset</button>
+                </div>
 
                 <div class="table-container">
                     <table>
@@ -1109,30 +1104,10 @@
     </div>
 </div>
 
-<!-- Bottom Navigation Bar -->
-<nav class="bottom-nav" id="mainBottomNav" style="display: none;">
-    <button class="nav-tab-btn active" id="nav-dashboard" onclick="switchTab('dashboard')">
-        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        Dashboard
-    </button>
-    <button class="nav-tab-btn" id="nav-ledgers" onclick="switchTab('ledgers')">
-        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-5 14H7v-2h7v2m3-4H7v-2h10v2m0-4H7V7h10v2Z"/></svg>
-        Ledgers
-    </button>
-    <button class="nav-tab-btn" id="nav-staff" onclick="switchTab('staff')">
-        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3m-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3m0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5m8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/></svg>
-        Staff Adv.
-    </button>
-    <button class="nav-tab-btn" id="nav-history" onclick="switchTab('history')">
-        <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7a7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.92 8.92 0 0 0 13 21a9 9 0 0 0 0-18m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12Z"/></svg>
-        History
-    </button>
-</nav>
-
-<!-- DEDICATED PRINT STATEMENT SHEET -->
+<!-- DEDICATED PRINT STATEMENT SHEET (Visible only during ledger print) -->
 <div id="printStatementSheet">
     <div class="print-header">
-        <h2>Pannippara Store - Account Statement</h2>
+        <h2>Account Statement</h2>
         <p>Daily Closing System</p>
     </div>
     <div class="print-meta">
@@ -1140,13 +1115,20 @@
         <div><strong>Period:</strong> <span id="printDateRange"></span></div>
     </div>
     <table class="print-table">
+        <colgroup>
+            <col style="width: 14%;">
+            <col style="width: 38%;">
+            <col style="width: 14%;">
+            <col style="width: 17%;">
+            <col style="width: 17%;">
+        </colgroup>
         <thead>
             <tr>
                 <th>Date</th>
                 <th>Description</th>
-                <th>Type</th>
-                <th>Amount (₹)</th>
-                <th>Balance (₹)</th>
+                <th class="col-center">Type</th>
+                <th class="col-right">Amount (₹)</th>
+                <th class="col-right">Balance (₹)</th>
             </tr>
         </thead>
         <tbody id="printTableBody"></tbody>
@@ -1157,13 +1139,80 @@
     </div>
 </div>
 
+<!-- DEDICATED WHOLE DAY SUMMARY PRINT SHEET -->
+<div id="printDaySummarySheet">
+    <div class="print-header">
+        <h2>Whole Day Closing Summary</h2>
+        <p>Daily Closing System</p>
+    </div>
+    <div class="print-meta">
+        <div><strong>Date:</strong> <span id="daySummaryDate"></span></div>
+        <div><strong>Generated At:</strong> <span id="daySummaryTime"></span></div>
+    </div>
+
+    <div class="print-section-title">1. Day Financial Summary</div>
+    <table class="print-summary-table" id="daySummaryTotalsTable"></table>
+
+    <div class="print-section-title">2. Outstanding Balance Ledgers (Only)</div>
+    <table class="print-table">
+        <colgroup>
+            <col style="width: 65%;">
+            <col style="width: 35%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Account / Ledger Name</th>
+                <th class="col-right">Outstanding Balance (₹)</th>
+            </tr>
+        </thead>
+        <tbody id="daySummaryLedgersBody"></tbody>
+    </table>
+
+    <div class="print-section-title">3. Staff Advance Balances</div>
+    <table class="print-table">
+        <colgroup>
+            <col style="width: 65%;">
+            <col style="width: 35%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Staff Member</th>
+                <th class="col-right">Advance Balance (₹)</th>
+            </tr>
+        </thead>
+        <tbody id="daySummaryStaffBody"></tbody>
+    </table>
+
+    <div class="print-section-title">4. Denomination Statement</div>
+    <table class="print-table">
+        <colgroup>
+            <col style="width: 35%;">
+            <col style="width: 25%;">
+            <col style="width: 40%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Denomination</th>
+                <th class="col-right">Note Count</th>
+                <th class="col-right">Total (₹)</th>
+            </tr>
+        </thead>
+        <tbody id="daySummaryDenomBody"></tbody>
+    </table>
+
+    <div class="print-footer">
+        <div>Prepared By</div>
+        <div>Authorized Signatory</div>
+    </div>
+</div>
+
 <div id="addBorrowerModal" class="modal">
     <div class="modal-content">
         <h3>Add New Account</h3>
         <input type="text" id="newBorrowerName" placeholder="Account Name" required>
         <div class="modal-actions">
-            <button class="btn btn-warning" onclick="document.getElementById('addBorrowerModal').style.display = 'none'">Cancel</button>
-            <button class="btn btn-success" onclick="addNewBorrower()">Save Account</button>
+            <button type="button" class="btn btn-warning" onclick="document.getElementById('addBorrowerModal').style.display = 'none'">Cancel</button>
+            <button type="button" class="btn btn-success" onclick="addNewBorrower()">Save</button>
         </div>
     </div>
 </div>
@@ -1174,8 +1223,8 @@
         <h3>Add New Staff Member</h3>
         <input type="text" id="newStaffNameInput" placeholder="Staff Name" required>
         <div class="modal-actions">
-            <button class="btn btn-warning" onclick="document.getElementById('addStaffModal').style.display = 'none'">Cancel</button>
-            <button class="btn btn-success" onclick="addNewStaffMember()">Save Staff</button>
+            <button type="button" class="btn btn-warning" onclick="document.getElementById('addStaffModal').style.display = 'none'">Cancel</button>
+            <button type="button" class="btn btn-success" onclick="addNewStaffMember()">Save</button>
         </div>
     </div>
 </div>
@@ -1191,12 +1240,12 @@
             <label>₹20</label><input type="number" class="denom-count" data-denom="20" min="0" placeholder="0" oninput="updateDenomCalc()"><div class="denom-total" id="denom-total-20">₹0.00</div>
             <label>₹10</label><input type="number" class="denom-count" data-denom="10" min="0" placeholder="0" oninput="updateDenomCalc()"><div class="denom-total" id="denom-total-10">₹0.00</div>
             
-            <div style="grid-column: span 2; text-align: right; font-weight: 700; margin-top: 6px;">TOTAL:</div>
-            <div class="denom-total" id="denom-grand-total" style="color: var(--success); margin-top: 6px;">₹0.00</div>
+            <div style="grid-column: span 2; text-align: right; font-weight: bold; margin-top: 6px;">TOTAL:</div>
+            <div class="denom-total" id="denom-grand-total" style="color: var(--danger); margin-top: 6px;">₹0.00</div>
         </div>
-        <div class="modal-actions" style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 14px;">
-            <button class="btn btn-warning" onclick="document.getElementById('denomModal').style.display = 'none'">Cancel</button>
-            <button class="btn btn-success" onclick="applyDenomination()">Apply Total</button>
+        <div class="modal-actions" style="border-top: 1px solid var(--border); padding-top: 10px; margin-top: 12px;">
+            <button type="button" class="btn btn-warning" onclick="document.getElementById('denomModal').style.display = 'none'">Cancel</button>
+            <button type="button" class="btn btn-success" onclick="applyDenomination()">Apply</button>
         </div>
     </div>
 </div>
@@ -1204,8 +1253,8 @@
 <!-- Firebase SDKs -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, onSnapshot, deleteField } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyCPlDar1jjkuhidq2dEM81xFAS-8zasD2s",
@@ -1225,6 +1274,7 @@
     let staffLedgers = { 'Rahul': [] };
     let activeStaff = 'Rahul';
     let dayHistory = []; 
+    let recycleBin = [];
     let totalDenomValue = 0;
     let firestoreSaveTimeout = null;
     let showOpeningBalance = true;
@@ -1244,13 +1294,102 @@
         setTimeout(() => {
             toast.classList.remove('show');
             setTimeout(() => toast.remove(), 300);
-        }, 2200);
+        }, 2500);
+    }
+
+    function showUndo(kind, id) {
+        const toast = document.createElement('div'), button = document.createElement('button');
+        toast.className = 'toast show';
+        toast.textContent = 'Entry deleted. ';
+        button.type = 'button'; button.className = 'btn'; button.textContent = 'Undo';
+        button.onclick = async () => {
+            toast.remove();
+            const ok = await change(s => {
+                const i = s.recycleBin.findIndex(r => r.kind === kind && r.item.id === id);
+                if (i < 0) return false;
+                const { owner, item } = s.recycleBin[i], book = kind === 'staff' ? s.staffLedgers : s.ledgers;
+                book[owner] = [...(book[owner] || []), item].sort((a, b) => a.id - b.id);
+                s.recycleBin.splice(i, 1);
+            });
+            if (ok) { refreshViews(); showToast('Entry restored.'); }
+        };
+        toast.appendChild(button);
+        document.getElementById('toastContainer').appendChild(toast);
+        setTimeout(() => toast.remove(), 7000);
+    }
+
+    // Days saved in a row, counting back from today.
+    function closingStreak() {
+        const saved = new Set(dayHistory.map(r => r.date)), day = new Date();
+        let n = 0;
+        while (saved.has(getISODate(day))) { n++; day.setDate(day.getDate() - 1); }
+        return n;
+    }
+
+    function celebrate() {
+        const n = closingStreak(), box = document.createElement('div');
+        box.className = 'day-closed';
+        box.innerHTML = `<div><span>✓</span>Day closed!<small>${n} ${n === 1 ? 'day' : 'days in a row'}</small></div>`;
+        document.body.appendChild(box);
+        setTimeout(() => box.remove(), 2200);
+    }
+
+    function renderTopPending() {
+        let card = document.getElementById('topPending');
+        if (!card) {
+            card = document.createElement('div');
+            card.id = 'topPending'; card.className = 'dash-card';
+            document.getElementById('dashboardView').appendChild(card);
+        }
+        card.textContent = 'Top 5 pending';
+        const top = Object.keys(ledgers).map(name => [name, calculateAccountBalance(name)])
+            .filter(x => x[1] > 0.001).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        top.forEach(([name, bal], i) => {
+            const row = document.createElement('button');
+            row.type = 'button'; row.className = 'btn';
+            row.style.cssText = 'display:flex; justify-content:space-between; width:100%; margin-top:8px;';
+            const left = document.createElement('span'), right = document.createElement('strong');
+            left.textContent = `${i + 1}. ${name}`; right.textContent = formatINR(bal);
+            row.append(left, right);
+            row.onclick = () => switchBorrower(name);
+            card.appendChild(row);
+        });
+        if (!top.length) card.append(': nothing pending 🎉');
+    }
+
+    // A to Z, ignoring capitals, with numbers in natural order (2 before 10).
+    function sortedNames(book) {
+        return Object.keys(book).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true }));
     }
 
     function capitalizeFirstLetter(val) {
         if (!val) return "";
         return val.charAt(0).toUpperCase() + val.slice(1);
     }
+
+    function normalizeISODate(dateVal) {
+        if (!dateVal) return "";
+        if (typeof dateVal === 'object' && typeof dateVal.toDate === 'function') {
+            return getISODate(dateVal.toDate());
+        }
+        const str = String(dateVal).trim();
+        const isoMatch = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (isoMatch) {
+            return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}-${isoMatch[3].padStart(2, '0')}`;
+        }
+        const slashMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (slashMatch) {
+            return `${slashMatch[3]}-${slashMatch[2].padStart(2, '0')}-${slashMatch[1].padStart(2, '0')}`;
+        }
+        return str;
+    }
+
+    const getISODate = (dateObj = new Date()) => {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    };
 
     document.addEventListener('input', function(e) {
         if (e.target && e.target.type === 'text') {
@@ -1285,10 +1424,9 @@
 
     window.onload = async function() {
         const savedEmail = localStorage.getItem('dc_email');
-        const savedPass = localStorage.getItem('dc_pass');
-        if (savedEmail && savedPass) {
+        localStorage.removeItem('dc_pass');
+        if (savedEmail) {
             document.getElementById('authEmailInput').value = savedEmail;
-            document.getElementById('authPasswordInput').value = savedPass;
             document.getElementById('rememberMe').checked = true;
         }
 
@@ -1301,14 +1439,11 @@
         if (startEl) startEl.value = todayStr;
         if (endEl) endEl.value = todayStr;
 
-        try {
-            const snap = await getDoc(docRef);
-            if (snap.exists() && snap.data().dayHistory) {
-                dayHistory = snap.data().dayHistory;
-            }
-        } catch(e) {
-            console.error("Error fetching initial history", e);
-        }
+        const staffStartEl = document.getElementById('staffFilterStartDate');
+        const staffEndEl = document.getElementById('staffFilterEndDate');
+        if (staffStartEl) staffStartEl.value = todayStr;
+        if (staffEndEl) staffEndEl.value = todayStr;
+
     };
 
     window.toggleTheme = function() {
@@ -1326,24 +1461,23 @@
         }
     }
 
-    const getISODate = (dateObj = new Date()) => dateObj.toISOString().split('T')[0];
     document.getElementById('txDate').value = getISODate();
     document.getElementById('staffTxDate').value = getISODate();
 
     function formatDateDisplay(isoDateStr) {
-        if (!isoDateStr) return "";
-        if (isoDateStr.includes('-')) {
-            const parts = isoDateStr.split('-');
+        const norm = normalizeISODate(isoDateStr);
+        if (!norm) return "";
+        if (norm.includes('-')) {
+            const parts = norm.split('-');
             if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
-        return isoDateStr;
+        return norm;
     }
 
     onAuthStateChanged(auth, (user) => {
         if (!user) {
             document.getElementById('homePageWrapper').style.display = 'flex';
             document.getElementById('mainAppContainer').style.display = 'none';
-            document.getElementById('mainBottomNav').style.display = 'none';
             if (unsubscribeSnapshot) unsubscribeSnapshot();
         }
     });
@@ -1357,23 +1491,17 @@
         const errorMsg = document.getElementById('authErrorMsg');
 
         try {
+            await setPersistence(auth, inMemoryPersistence);
+            loginRequested = true;
             await signInWithEmailAndPassword(auth, email, password);
             errorMsg.style.display = 'none';
             
             if (rememberMe) {
                 localStorage.setItem('dc_email', email);
-                localStorage.setItem('dc_pass', password);
             } else {
                 localStorage.removeItem('dc_email');
-                localStorage.removeItem('dc_pass');
             }
-
-            document.getElementById('homePageWrapper').style.display = 'none';
-            document.getElementById('mainAppContainer').style.display = 'block';
-            document.getElementById('mainBottomNav').style.display = 'grid';
-            
-            startFirestoreListener();
-            showToast("Successfully logged in.");
+            document.getElementById('authPasswordInput').value = '';
         } catch (error) {
             errorMsg.style.display = 'block';
         }
@@ -1385,61 +1513,126 @@
         });
     }
 
-    function startFirestoreListener() {
-        unsubscribeSnapshot = onSnapshot(docRef, async (docSnap) => {
-            if (docSnap.exists()) {
-                const data = docSnap.data();
-                ledgers = data.ledgers || ledgers;
-                staffLedgers = data.staffLedgers || staffLedgers;
-                
-                if (data.dayHistory && dayHistory.length === 0) {
-                    dayHistory = data.dayHistory;
-                }
+    // Data is kept as JSON split over several documents, so it is not limited to one 1 MB document.
+    const PART_SIZE = 250000;
+    const partRef = i => doc(db, "appData", "pannipparaStore_part" + i);
+    let loaded = false, shownRev = -1, queue = Promise.resolve();
+    const defaults = () => ({ ledgers: { Jaleel: [], Rejin: [], Imdad: [] }, staffLedgers: { Rahul: [] }, dayHistory: [], recycleBin: [] });
+    const plain = v => v && typeof v.toDate === 'function' ? getISODate(v.toDate())
+        : Array.isArray(v) ? v.map(plain)
+        : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v;
 
-                if (!ledgers[activeBorrower]) {
-                    activeBorrower = Object.keys(ledgers)[0] || 'Jaleel';
-                }
-                
-                document.getElementById('activeBorrowerName').innerText = activeBorrower;
-                renderAccountList();
-                
-                if (currentTab === 'ledgers' || currentTab === 'ledger') renderLedger();
-                else if (currentTab === 'dashboard') updateDashboard();
-                else if (currentTab === 'staff') renderStaffModule();
-                else if (currentTab === 'history') renderDayHistory();
-            } else {
-                await saveToFirestoreImmediate();
+    async function readState(tx) {
+        const snap = await tx.get(docRef);
+        const main = snap.exists() ? snap.data() : null;
+        let data = main ? plain(main) : {};
+        if (main && main.format === 2) {
+            let text = '';
+            for (let i = 0; i < main.parts; i++) {
+                const part = await tx.get(partRef(i));
+                if (!part.exists()) throw new Error('Data part missing');
+                text += part.data().text;
             }
+            data = JSON.parse(text);
+        }
+        return { main, state: { ...defaults(), ...data }, rev: (main && main.rev) || 0 };
+    }
+
+    function writeState(tx, main, state) {
+        // First save only: keep an untouched copy of the old single-document data.
+        if (main && main.format !== 2) tx.set(doc(db, "appData", "pannipparaStore_v1backup"), main);
+        const text = JSON.stringify(state);
+        let parts = 0;
+        for (let pos = 0; pos < text.length; parts++) {
+            let end = Math.min(pos + PART_SIZE, text.length);
+            const c = text.charCodeAt(end - 1);
+            if (end < text.length && c >= 0xD800 && c <= 0xDBFF) end--;
+            tx.set(partRef(parts), { text: text.slice(pos, end) });
+            pos = end;
+        }
+        for (let i = parts; i < ((main && main.parts) || 0); i++) tx.delete(partRef(i));
+        const rev = ((main && main.rev) || 0) + 1;
+        tx.set(docRef, { format: 2, parts, rev });
+        return rev;
+    }
+
+    function apply(state, rev) {
+        if (rev < shownRev) return;
+        shownRev = rev; loaded = true;
+        ({ ledgers, staffLedgers, dayHistory, recycleBin } = state);
+        if (!ledgers[activeBorrower]) activeBorrower = sortedNames(ledgers)[0] || '';
+        document.getElementById('activeBorrowerName').textContent = activeBorrower || 'None';
+        renderSidebar();
+        if (currentTab === 'ledgers' || currentTab === 'ledger') renderLedger();
+        else if (currentTab === 'dashboard') updateDashboard();
+        else if (currentTab === 'history') renderDayHistory();
+        else if (currentTab === 'staff') renderStaffModule();
+    }
+
+    // Every change is applied to the LATEST cloud data, never to this device's old copy.
+    function change(mutate) {
+        const run = async () => {
+            if (!loaded) { showToast("Data is not loaded yet. NOT SAVED."); return false; }
+            try {
+                let result;
+                await runTransaction(db, async tx => {
+                    const { main, state } = await readState(tx);
+                    if (mutate(state) === false) { result = null; return; }
+                    result = { state, rev: writeState(tx, main, state) };
+                });
+                if (!result) { showToast("Not saved: this item was changed on another device."); return false; }
+                apply(result.state, result.rev);
+                return true;
+            } catch (error) {
+                console.error("Save error:", error);
+                showToast("NOT SAVED to the cloud. Check your connection and try again.");
+                return false;
+            }
+        };
+        return queue = queue.then(run, run);
+    }
+
+    function startFirestoreListener() {
+        const failed = error => { console.error("Load error:", error); showToast("Could not load data. Check connection and database rules."); };
+        unsubscribeSnapshot = onSnapshot(docRef, () => {
+            const load = async () => {
+                try {
+                    let r;
+                    await runTransaction(db, async tx => { r = await readState(tx); });
+                    apply(r.state, r.rev);
+                } catch (error) { failed(error); }
+            };
+            queue = queue.then(load, load);
+        }, failed);
+    }
+
+    let loginRequested = false;
+    onAuthStateChanged(auth, (user) => {
+        if (!user) return;
+        if (!loginRequested) { signOut(auth); return; }
+        document.getElementById('homePageWrapper').style.display = 'none';
+        document.getElementById('mainAppContainer').style.display = 'block';
+        startFirestoreListener();
+        const last = Number(localStorage.getItem('dc_lastBackup') || 0);
+        if (Date.now() - last > 7 * 86400000) showToast("Reminder: no backup in the last 7 days on this device.");
+    });
+    window.addEventListener('offline', () => showToast("You are offline. Changes are not saved to the cloud yet."));
+
+    window.filterAccounts = function() {
+        const q = document.getElementById('accountSearch').value.trim().toLowerCase();
+        document.querySelectorAll('.borrower-selector .btn-tab').forEach(b => {
+            b.style.display = b.textContent.toLowerCase().includes(q) ? '' : 'none';
         });
     }
-
-    function saveToFirestore() {
-        if (firestoreSaveTimeout) clearTimeout(firestoreSaveTimeout);
-        firestoreSaveTimeout = setTimeout(async () => {
-            try {
-                await setDoc(docRef, { ledgers, staffLedgers }, { merge: true });
-            } catch (error) {
-                console.error("Firestore write error: ", error);
-            }
-        }, 1000);
-    }
-
-    async function saveToFirestoreImmediate() {
-        if (firestoreSaveTimeout) clearTimeout(firestoreSaveTimeout);
-        try {
-            await setDoc(docRef, { ledgers, staffLedgers }, { merge: true });
-        } catch (error) {
-            console.error("Firestore write error: ", error);
-        }
-    }
-
-    async function saveToFirestoreWithHistory() {
-        if (firestoreSaveTimeout) clearTimeout(firestoreSaveTimeout);
-        try {
-            await setDoc(docRef, { ledgers, dayHistory, staffLedgers }, { merge: true });
-        } catch (error) {
-            console.error("Firestore history write error: ", error);
-        }
+    window.updateMonthSummary = function() {
+        const input = document.getElementById('summaryMonth');
+        if (!input.value) input.value = getISODate().slice(0, 7);
+        let given = 0, received = 0;
+        Object.values(ledgers).forEach(list => (list || []).forEach(item => {
+            if (!String(item.date).startsWith(input.value)) return;
+            if (item.type === 'borrowed') given += item.amount; else received += item.amount;
+        }));
+        document.getElementById('summaryText').textContent = `Given ${formatINR(given)} · Received ${formatINR(received)}`;
     }
 
     window.formatINR = function(amount) {
@@ -1456,21 +1649,23 @@
         return bal;
     }
 
-    function renderAccountList() {
+    function renderSidebar() {
         const selector = document.getElementById('borrowerList');
         const fragment = document.createDocumentFragment();
         let totalAcrossAccounts = 0;
 
-        Object.keys(ledgers).forEach(name => {
+        sortedNames(ledgers).forEach(name => {
             const accountBal = calculateAccountBalance(name);
             totalAcrossAccounts += accountBal;
 
             const btn = document.createElement('button');
-            btn.className = `btn-tab ${name === activeBorrower ? 'active' : ''}`;
+            btn.className = `btn-tab ${name === activeBorrower && (currentTab === 'ledgers' || currentTab === 'ledger') ? 'active' : ''}`;
             
             const nameSpan = document.createElement('span');
             nameSpan.textContent = name;
-            nameSpan.style.fontWeight = '600';
+            nameSpan.style.overflow = 'hidden';
+            nameSpan.style.textOverflow = 'ellipsis';
+            nameSpan.style.whiteSpace = 'nowrap';
 
             const balSpan = document.createElement('span');
             balSpan.className = 'account-bal';
@@ -1478,33 +1673,35 @@
 
             btn.appendChild(nameSpan);
             btn.appendChild(balSpan);
-            btn.onclick = () => { switchBorrower(name); };
+            btn.onclick = () => switchBorrower(name);
             fragment.appendChild(btn);
         });
 
         selector.innerHTML = '';
         selector.appendChild(fragment);
         document.getElementById('sidebarGrandTotal').textContent = formatINR(totalAcrossAccounts);
+        filterAccounts();
+        updateMonthSummary();
     }
 
     window.switchTab = function(tab) {
         currentTab = tab;
         document.getElementById('ledgerView').style.display = 'none';
         document.getElementById('dashboardView').style.display = 'none';
-        document.getElementById('staffView').style.display = 'none';
         document.getElementById('historyView').style.display = 'none';
+        document.getElementById('staffView').style.display = 'none';
+        document.getElementById('ledgersSection').style.display = 'none';
 
-        ['dashboard', 'ledgers', 'staff', 'history'].forEach(t => {
-            const el = document.getElementById(`nav-${t}`);
-            if (el) el.className = 'nav-tab-btn' + (t === tab ? ' active' : '');
-        });
+        document.getElementById('nav-dashboard').className = 'btn-nav' + (tab === 'dashboard' ? ' active' : '');
+        document.getElementById('nav-ledgers').className = 'btn-nav' + (tab === 'ledgers' ? ' active' : '');
+        document.getElementById('nav-history').className = 'btn-nav' + (tab === 'history' ? ' active' : '');
+        document.getElementById('nav-staff').className = 'btn-nav' + (tab === 'staff' ? ' active' : '');
 
         if (tab === 'dashboard') {
             document.getElementById('dashboardView').style.display = 'flex';
             updateDashboard();
         } else if (tab === 'ledgers' || tab === 'ledger') {
-            document.getElementById('ledgerView').style.display = 'flex';
-            
+            document.getElementById('ledgersSection').style.display = 'block';
             const todayStr = getISODate();
             document.getElementById('filterStartDate').value = todayStr;
             document.getElementById('filterEndDate').value = todayStr;
@@ -1517,18 +1714,31 @@
             document.getElementById('historyView').style.display = 'flex';
             renderDayHistory();
         }
-        renderAccountList();
+        renderSidebar();
+        document.getElementById('nav-statement').className = 'btn-nav';
+    }
+
+    window.closeStatement = function() {
+        document.getElementById('statementTab').style.display = 'none';
+        switchTab('ledgers');
     }
 
     window.switchBorrower = function(name) {
+        switchTab('ledgers');
         activeBorrower = name;
+        document.getElementById('ledgersSection').style.display = 'none';
+        document.getElementById('ledgerView').style.display = 'flex';
+        document.getElementById('nav-ledgers').className = 'btn-nav';
+        document.getElementById('nav-statement').textContent = name;
+        document.getElementById('nav-statement').className = 'btn-nav active';
+        document.getElementById('statementTab').style.display = 'inline-flex';
         document.getElementById('activeBorrowerName').textContent = name;
         
         const todayStr = getISODate();
         document.getElementById('filterStartDate').value = todayStr;
         document.getElementById('filterEndDate').value = todayStr;
         
-        renderAccountList();
+        renderSidebar();
         renderLedger();
     }
 
@@ -1537,20 +1747,15 @@
         document.getElementById('newBorrowerName').focus();
     }
 
-    window.addNewBorrower = function() {
+    window.addNewBorrower = async function() {
         const nameInput = document.getElementById('newBorrowerName');
         const name = capitalizeFirstLetter(nameInput.value.trim());
-        if(name && !ledgers[name]) {
-            ledgers[name] = [];
-            saveToFirestoreImmediate();
-            switchTab('ledgers');
-            switchBorrower(name);
-            nameInput.value = '';
-            document.getElementById('addBorrowerModal').style.display = 'none';
-            showToast(`Account "${name}" created.`);
-        } else {
-            showToast("Please enter a unique valid account name.");
-        }
+        if (!name || ledgers[name]) return showToast("Please enter a unique valid account name.");
+        if (!await change(s => { if (s.ledgers[name]) return false; s.ledgers[name] = []; })) return;
+        switchBorrower(name);
+        nameInput.value = '';
+        document.getElementById('addBorrowerModal').style.display = 'none';
+        showToast(`Account "${name}" created.`);
     }
 
     window.renameActiveAccount = async function() {
@@ -1569,44 +1774,31 @@
             return;
         }
 
-        ledgers[trimmedName] = ledgers[oldName];
-        delete ledgers[oldName];
+        if (!await change(x => { if (!x.ledgers[oldName] || x.ledgers[trimmedName]) return false; x.ledgers[trimmedName] = x.ledgers[oldName]; delete x.ledgers[oldName]; })) return;
         activeBorrower = trimmedName;
 
-        try {
-            await setDoc(docRef, {
-                ledgers: {
-                    [oldName]: deleteField(),
-                    [trimmedName]: ledgers[trimmedName]
-                }
-            }, { merge: true });
-        } catch (error) {
-            console.error("Firestore rename error: ", error);
-        }
-
         document.getElementById('activeBorrowerName').textContent = activeBorrower;
-        renderAccountList();
+        document.getElementById('nav-statement').textContent = activeBorrower;
+        renderSidebar();
         renderLedger();
         showToast("Account renamed successfully.");
     }
 
-    window.addTransaction = function(e) {
+    async function addEntry(e, book, owner, prefix) {
         e.preventDefault();
-        const date = document.getElementById('txDate').value || getISODate();
-        const desc = capitalizeFirstLetter(document.getElementById('txDesc').value.trim());
-        const amount = parseFloat(document.getElementById('txAmount').value);
-        const type = document.getElementById('txType').value;
-
-        if(!ledgers[activeBorrower]) ledgers[activeBorrower] = [];
-        ledgers[activeBorrower].push({ id: Date.now(), date, desc, amount, type });
-        saveToFirestore();
-        document.getElementById('txDesc').value = '';
-        document.getElementById('txAmount').value = '';
-        document.getElementById('txDesc').focus();
-        renderLedger();
-        renderAccountList();
+        const button = e.target.querySelector('[type="submit"]');
+        if (button.disabled) return;
+        const $ = id => document.getElementById(prefix + id);
+        const entry = { id: Date.now(), date: normalizeISODate($('Date').value) || getISODate(),
+            desc: capitalizeFirstLetter($('Desc').value.trim()), amount: parseFloat($('Amount').value), type: $('Type').value };
+        button.disabled = true;
+        const ok = await change(s => { if (!s[book][owner]) return false; s[book][owner].push(entry); });
+        button.disabled = false;
+        if (!ok) return;
+        $('Desc').value = ''; $('Amount').value = ''; $('Desc').focus();
         showToast("Entry added.");
     }
+    window.addTransaction = e => addEntry(e, 'ledgers', activeBorrower, 'tx');
 
     window.clearFilters = function() {
         const todayStr = getISODate();
@@ -1631,17 +1823,18 @@
         const fragment = document.createDocumentFragment();
         
         let entries = ledgers[activeBorrower] || [];
-        const startDate = document.getElementById('filterStartDate').value;
-        const endDate = document.getElementById('filterEndDate').value;
+        const startDate = normalizeISODate(document.getElementById('filterStartDate').value);
+        const endDate = normalizeISODate(document.getElementById('filterEndDate').value);
 
         let openingBalance = 0;
         let filteredEntries = [];
 
         entries.forEach(item => {
-            if (startDate && item.date < startDate) {
+            const itemDate = normalizeISODate(item.date);
+            if (startDate && itemDate < startDate) {
                 if (item.type === 'borrowed') openingBalance += item.amount;
                 else openingBalance -= item.amount;
-            } else if ((!startDate || item.date >= startDate) && (!endDate || item.date <= endDate)) {
+            } else if ((!startDate || itemDate >= startDate) && (!endDate || itemDate <= endDate)) {
                 filteredEntries.push(item);
             }
         });
@@ -1663,7 +1856,7 @@
 
         if (showOpeningBalance) {
             const tr = document.createElement('tr');
-            tr.style.backgroundColor = 'var(--bg)';
+            tr.style.backgroundColor = 'var(--border)';
             tr.innerHTML = `
                 <td>${startDate ? formatDateDisplay(startDate) : '-'}</td>
                 <td><strong>Opening Balance</strong></td>
@@ -1684,11 +1877,9 @@
                 <td>${formatINR(item.amount)}</td>
                 <td><strong>${formatINR(item.balanceAfter)}</strong></td>
                 <td class="actions-cell">
-                    <button class="btn btn-warning btn-icon" style="width: 28px; height: 28px;" onclick="editTransaction(${item.id})" title="Edit">
-                        <svg viewBox="0 0 24 24" width="12" height="12"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                    </button>
-                    <button class="btn btn-danger btn-icon" style="width: 28px; height: 28px;" onclick="deleteTransaction(${item.id})" title="Delete">
-                        <svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <button type="button" class="btn btn-icon" style="width:28px; height:28px;" onclick="editEntry('ledger', ${item.id})" title="Edit">✎</button>
+                    <button type="button" class="btn btn-danger btn-icon" style="width: 28px; height: 28px;" onclick="deleteTransaction(${item.id})" title="Delete">
+                        <svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                     </button>
                 </td>
             `;
@@ -1699,14 +1890,15 @@
     }
 
     window.printLedgerStatement = function() {
+        document.body.classList.remove('printing-day-summary');
         const printAccName = document.getElementById('printAccName');
         const printDateRange = document.getElementById('printDateRange');
         const printTableBody = document.getElementById('printTableBody');
         const printClosingBal = document.getElementById('printClosingBal');
 
         printAccName.textContent = activeBorrower;
-        const start = document.getElementById('filterStartDate').value;
-        const end = document.getElementById('filterEndDate').value;
+        const start = normalizeISODate(document.getElementById('filterStartDate').value);
+        const end = normalizeISODate(document.getElementById('filterEndDate').value);
         printDateRange.textContent = (start || end) ? `${formatDateDisplay(start) || 'Beginning'} to ${formatDateDisplay(end) || 'Present'}` : 'All Time';
 
         let entries = ledgers[activeBorrower] || [];
@@ -1714,10 +1906,11 @@
         let filteredEntries = [];
 
         entries.forEach(item => {
-            if (start && item.date < start) {
+            const itemDate = normalizeISODate(item.date);
+            if (start && itemDate < start) {
                 if (item.type === 'borrowed') openingBalance += item.amount;
                 else openingBalance -= item.amount;
-            } else if ((!start || item.date >= start) && (!end || item.date <= end)) {
+            } else if ((!start || itemDate >= start) && (!end || itemDate <= end)) {
                 filteredEntries.push(item);
             }
         });
@@ -1736,9 +1929,9 @@
             tr.innerHTML = `
                 <td>${start ? formatDateDisplay(start) : '-'}</td>
                 <td><strong>Opening Balance</strong></td>
-                <td>-</td>
-                <td>-</td>
-                <td><strong>${formatINR(openingBalance)}</strong></td>
+                <td class="col-center">-</td>
+                <td class="col-right">-</td>
+                <td class="col-right"><strong>${formatINR(openingBalance)}</strong></td>
             `;
             fragment.appendChild(tr);
         }
@@ -1748,9 +1941,9 @@
             tr.innerHTML = `
                 <td>${formatDateDisplay(item.date)}</td>
                 <td>${item.desc}</td>
-                <td>${item.type === 'borrowed' ? 'Given' : 'Received'}</td>
-                <td>${formatINR(item.amount)}</td>
-                <td><strong>${formatINR(item.balanceAfter)}</strong></td>
+                <td class="col-center">${item.type === 'borrowed' ? 'Given' : 'Received'}</td>
+                <td class="col-right">${formatINR(item.amount)}</td>
+                <td class="col-right"><strong>${formatINR(item.balanceAfter)}</strong></td>
             `;
             fragment.appendChild(tr);
         });
@@ -1763,40 +1956,263 @@
         window.print();
     }
 
-    window.editTransaction = function(id) {
-        const item = ledgers[activeBorrower].find(i => i.id === id);
-        if (!item) return;
+    // --- WHOLE DAY SUMMARY PRINT ---
+    window.printWholeDaySummary = function() {
+        const todayISO = getISODate();
+        const now = new Date();
 
-        const newDesc = prompt("Description:", item.desc);
-        if (newDesc === null) return; 
+        document.getElementById('daySummaryDate').textContent = formatDateDisplay(todayISO);
+        document.getElementById('daySummaryTime').textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
-        const newAmountStr = prompt("Amount (₹):", item.amount);
-        if (newAmountStr === null) return; 
+        let totalOutstanding = 0;
+        const ledgerEntries = sortedNames(ledgers).map(name => {
+            const bal = calculateAccountBalance(name);
+            totalOutstanding += bal;
+            return { name, bal };
+        });
 
-        const newAmount = parseFloat(newAmountStr);
-        
-        if (!isNaN(newAmount) && newDesc.trim() !== '') {
-            item.desc = capitalizeFirstLetter(newDesc.trim());
-            item.amount = newAmount;
-            saveToFirestoreImmediate();
-            renderLedger();
-            renderAccountList();
-            showToast("Transaction updated.");
+        let totalStaffEntry = 0;
+        const staffEntries = sortedNames(staffLedgers).map(name => {
+            const bal = calculateStaffBalance(name);
+            totalStaffEntry += bal;
+            return { name, bal };
+        });
+
+        const sbiVal = parseFloat(document.getElementById('sbiInput').value) || 0;
+        const phonePeVal = parseFloat(document.getElementById('phonePeInput').value) || 0;
+        const ownersHoldingsVal = parseFloat(document.getElementById('ownersHoldingsInput').value) || 0;
+        const dayClosingVal = parseFloat(document.getElementById('dayClosingInput').value) || 0;
+        const cashInShelfVal = parseFloat(document.getElementById('cashInShelfInput').value) || 0;
+
+        const combinedOutstanding = totalOutstanding + totalStaffEntry + sbiVal + phonePeVal + ownersHoldingsVal;
+        const closingBalance = (combinedOutstanding + cashInShelfVal) - dayClosingVal;
+
+        const totalsTable = document.getElementById('daySummaryTotalsTable');
+        totalsTable.innerHTML = `
+            <tbody>
+                <tr>
+                    <th>Total Ledger Outstanding</th>
+                    <td class="num-val">${formatINR(totalOutstanding)}</td>
+                    <th>Total Staff Advance</th>
+                    <td class="num-val">${formatINR(totalStaffEntry)}</td>
+                </tr>
+                <tr>
+                    <th>SBI</th>
+                    <td class="num-val">${formatINR(sbiVal)}</td>
+                    <th>Phone Pe</th>
+                    <td class="num-val">${formatINR(phonePeVal)}</td>
+                </tr>
+                <tr>
+                    <th>Owners Holdings</th>
+                    <td class="num-val">${formatINR(ownersHoldingsVal)}</td>
+                    <th>Cash in Shelf</th>
+                    <td class="num-val">${formatINR(cashInShelfVal)}</td>
+                </tr>
+                <tr>
+                    <th>Combined Outstanding</th>
+                    <td class="num-val">${formatINR(combinedOutstanding)}</td>
+                    <th>Day Closing</th>
+                    <td class="num-val">${formatINR(dayClosingVal)}</td>
+                </tr>
+                <tr class="closing-highlight">
+                    <th colspan="3">Closing Balance</th>
+                    <td class="num-val">${formatINR(closingBalance)}</td>
+                </tr>
+            </tbody>
+        `;
+
+        const ledgersBody = document.getElementById('daySummaryLedgersBody');
+        const ledgersFrag = document.createDocumentFragment();
+        const nonZeroLedgers = ledgerEntries.filter(item => Math.abs(item.bal) > 0.001);
+
+        if (nonZeroLedgers.length === 0) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td colspan="2" class="col-center">No outstanding balance ledgers</td>`;
+            ledgersFrag.appendChild(tr);
         } else {
-            showToast("Invalid input provided.");
+            nonZeroLedgers.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.name}</td>
+                    <td class="col-right">${formatINR(item.bal)}</td>
+                `;
+                ledgersFrag.appendChild(tr);
+            });
+            const totalTr = document.createElement('tr');
+            totalTr.className = 'total-row';
+            totalTr.innerHTML = `
+                <td>Total Outstanding Ledgers</td>
+                <td class="col-right">${formatINR(totalOutstanding)}</td>
+            `;
+            ledgersFrag.appendChild(totalTr);
         }
+        ledgersBody.innerHTML = '';
+        ledgersBody.appendChild(ledgersFrag);
+
+        const staffBody = document.getElementById('daySummaryStaffBody');
+        const staffFrag = document.createDocumentFragment();
+        if (staffEntries.length === 0) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td colspan="2" class="col-center">No staff advance records</td>`;
+            staffFrag.appendChild(tr);
+        } else {
+            staffEntries.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${item.name}</td>
+                    <td class="col-right">${formatINR(item.bal)}</td>
+                `;
+                staffFrag.appendChild(tr);
+            });
+            const staffTotalTr = document.createElement('tr');
+            staffTotalTr.className = 'total-row';
+            staffTotalTr.innerHTML = `
+                <td>Total Staff Advance Balance</td>
+                <td class="col-right">${formatINR(totalStaffEntry)}</td>
+            `;
+            staffFrag.appendChild(staffTotalTr);
+        }
+        staffBody.innerHTML = '';
+        staffBody.appendChild(staffFrag);
+
+        const denomBody = document.getElementById('daySummaryDenomBody');
+        const denomFrag = document.createDocumentFragment();
+        const denomInputs = Array.from(document.querySelectorAll('.denom-count'));
+        let calcDenomTotal = 0;
+
+        denomInputs.forEach(input => {
+            const denom = parseInt(input.getAttribute('data-denom'), 10) || 0;
+            const count = parseInt(input.value, 10) || 0;
+            const rowTotal = denom * count;
+            calcDenomTotal += rowTotal;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>₹${denom}</td>
+                <td class="col-right">${count}</td>
+                <td class="col-right">${formatINR(rowTotal)}</td>
+            `;
+            denomFrag.appendChild(tr);
+        });
+
+        const denomTotalTr = document.createElement('tr');
+        denomTotalTr.className = 'total-row';
+        denomTotalTr.innerHTML = `
+            <td colspan="2">Total Denomination Value</td>
+            <td class="col-right">${formatINR(calcDenomTotal)}</td>
+        `;
+        denomFrag.appendChild(denomTotalTr);
+        denomBody.innerHTML = '';
+        denomBody.appendChild(denomFrag);
+
+        document.body.classList.add('printing-day-summary');
+        window.print();
+        setTimeout(() => {
+            document.body.classList.remove('printing-day-summary');
+        }, 300);
     }
 
-    window.deleteTransaction = function(id) {
-        if (confirm("Delete entry?")) {
-            ledgers[activeBorrower] = ledgers[activeBorrower].filter(item => item.id !== id);
-            saveToFirestoreImmediate();
-            renderLedger();
-            renderAccountList();
-            showToast("Entry deleted.");
-        }
-    }
     
+
+    const recent = () => recycleBin.filter(r => Date.now() - r.deletedAt < 30 * 86400000);
+    function removeEntry(book, kind, owner, id) {
+        return change(s => {
+            const item = (s[book][owner] || []).find(x => x.id === id);
+            if (!item) return false;
+            s.recycleBin = [...s.recycleBin.filter(r => Date.now() - r.deletedAt < 30 * 86400000), { kind, owner, item, deletedAt: Date.now() }];
+            s[book][owner] = s[book][owner].filter(x => x.id !== id);
+        });
+    }
+
+    function refreshViews() {
+        renderSidebar();
+        renderLedger();
+        renderStaffModule();
+        if (currentTab === 'dashboard') updateDashboard();
+    }
+    function openBox() {
+        const d = document.createElement('dialog');
+        d.style.cssText = 'border:0; border-radius:12px; padding:20px; width:min(420px, 90vw); background:var(--card-bg); color:var(--text-main);';
+        d.addEventListener('close', () => d.remove());
+        document.body.appendChild(d);
+        d.showModal();
+        return d;
+    }
+    function addButton(parent, text, action) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.textContent = text; b.onclick = action;
+        b.style.margin = '8px 8px 0 0';
+        parent.appendChild(b);
+    }
+
+    window.editEntry = function(kind, id) {
+        const book = () => kind === 'staff' ? staffLedgers : ledgers;
+        const owner = kind === 'staff' ? activeStaff : activeBorrower;
+        const item = book()[owner].find(x => x.id === id);
+        const d = openBox(), inputs = {};
+        d.append('Edit entry - ' + owner);
+        const typeLabel = document.createElement('label'), typeSelect = document.createElement('select');
+        typeLabel.textContent = 'Type';
+        typeLabel.style.cssText = 'display:block; margin-top:10px;';
+        (kind === 'staff' ? [['advance', 'Given Advance'], ['repayment', 'Repayment/Salary Ded.']] : [['borrowed', 'Given'], ['returned', 'Received']])
+            .forEach(([value, text]) => typeSelect.add(new Option(text, value)));
+        typeSelect.value = item.type;
+        typeSelect.style.width = '100%';
+        typeLabel.appendChild(typeSelect);
+        d.appendChild(typeLabel);
+        Object.keys(item).filter(k => k !== 'id' && k !== 'type').forEach(k => {
+            const label = document.createElement('label'), input = document.createElement('input');
+            label.textContent = k === 'desc' ? 'Description' : k[0].toUpperCase() + k.slice(1);
+            label.style.cssText = 'display:block; margin-top:10px;';
+            input.type = k === 'date' ? 'date' : typeof item[k] === 'number' ? 'number' : 'text';
+            input.step = 'any'; input.value = item[k]; input.style.width = '100%';
+            inputs[k] = input; label.appendChild(input); d.appendChild(label);
+        });
+        addButton(d, 'Save', async () => {
+            const amount = parseFloat(inputs.amount.value);
+            if (!(amount > 0) || (inputs.date && !inputs.date.value)) return alert('Enter a valid date and amount.');
+            const ok = await change(s => {
+                const current = ((kind === 'staff' ? s.staffLedgers : s.ledgers)[owner] || []).find(x => x.id === id);
+                // Stop if someone else edited this entry while the box was open.
+                if (!current || Object.keys(item).some(k => current[k] !== item[k])) return false;
+                Object.keys(inputs).forEach(k => current[k] = typeof current[k] === 'number' ? parseFloat(inputs[k].value) : inputs[k].value);
+                current.type = typeSelect.value;
+            });
+            if (ok) { refreshViews(); d.close(); showToast('Entry updated.'); }
+        });
+
+    addButton(d, 'Cancel', () => d.close());
+    }
+
+    window.openRecycleBin = function() {
+        const d = openBox();
+        d.append('Recycle Bin (entries deleted in the last 30 days)');
+        recent().reverse().forEach(r => {
+            const row = document.createElement('div');
+            row.style.cssText = 'margin-top:10px; border-top:1px solid var(--border);';
+            row.textContent = `${r.owner} · ${r.item.date} · ${formatINR(r.item.amount)} · ${r.item.desc || ''}`;
+            addButton(row, 'Restore', async () => {
+                const ok = await change(s => {
+                    const i = s.recycleBin.findIndex(x => x.deletedAt === r.deletedAt && x.item.id === r.item.id);
+                    if (i < 0) return false;
+                    const book = r.kind === 'staff' ? s.staffLedgers : s.ledgers;
+                    book[r.owner] = [...(book[r.owner] || []), r.item];
+                    s.recycleBin.splice(i, 1);
+                });
+                if (ok) { refreshViews(); d.close(); showToast('Entry restored.'); }
+            });
+
+    d.appendChild(row);
+        });
+        if (!recent().length) d.append(': empty.');
+        d.appendChild(document.createElement('br'));
+        addButton(d, 'Close', () => d.close());
+    }
+
+    window.deleteTransaction = async function(id) {
+        if (confirm("Delete entry?") && await removeEntry('ledgers', 'ledger', activeBorrower, id)) showUndo('ledger', id);
+    }
+
     window.deleteCurrentAccount = async function() {
         const currentBalance = calculateAccountBalance(activeBorrower);
         
@@ -1807,23 +2223,16 @@
 
         if (confirm(`Delete account ${activeBorrower}?`)) {
             const accountToDelete = activeBorrower;
-            delete ledgers[accountToDelete];
+            if (!await change(x => {
+                const list = x.ledgers[accountToDelete];
+                if (!list || Math.abs(list.reduce((t, i) => t + (i.type === 'borrowed' ? i.amount : -i.amount), 0)) > 0.001) return false;
+                delete x.ledgers[accountToDelete];
+            })) return;
 
-            try {
-                await setDoc(docRef, {
-                    ledgers: {
-                        [accountToDelete]: deleteField()
-                    }
-                }, { merge: true });
-            } catch (error) {
-                console.error("Firestore delete error: ", error);
-            }
-
-            activeBorrower = Object.keys(ledgers)[0] || '';
-            renderAccountList();
-            if (activeBorrower) {
-                switchBorrower(activeBorrower);
-            } else {
+            activeBorrower = sortedNames(ledgers)[0] || '';
+            renderSidebar();
+            closeStatement();
+            if (!activeBorrower) {
                 document.getElementById('ledgerBody').innerHTML = '';
                 document.getElementById('totalBalance').textContent = '₹0.00';
                 document.getElementById('activeBorrowerName').textContent = 'None';
@@ -1884,6 +2293,7 @@
 
         const closingBalance = (combinedOutstanding + cashInShelf) - dayClosing; 
         document.getElementById('dashClosingBalance').textContent = formatINR(closingBalance);
+        showDayDifference();
     }
 
     // --- STAFF ADVANCE & SALARY TRACKING MODULE LOGIC ---
@@ -1892,25 +2302,41 @@
         document.getElementById('newStaffNameInput').focus();
     }
 
-    window.addNewStaffMember = function() {
+    window.addNewStaffMember = async function() {
         const input = document.getElementById('newStaffNameInput');
         const name = capitalizeFirstLetter(input.value.trim());
-        if (name && !staffLedgers[name]) {
-            staffLedgers[name] = [];
-            activeStaff = name;
-            saveToFirestoreImmediate();
-            renderStaffModule();
-            input.value = '';
-            document.getElementById('addStaffModal').style.display = 'none';
-            showToast(`Staff member "${name}" added.`);
-        } else {
-            showToast("Please enter a valid, unique staff name.");
-        }
+        if (!name || staffLedgers[name]) return showToast("Please enter a valid, unique staff name.");
+        if (!await change(s => { if (s.staffLedgers[name]) return false; s.staffLedgers[name] = []; })) return;
+        activeStaff = name;
+        renderStaffModule();
+        input.value = '';
+        document.getElementById('addStaffModal').style.display = 'none';
+        showToast(`Staff member "${name}" added.`);
     }
 
     window.switchStaff = function(name) {
         activeStaff = name;
+        const todayStr = getISODate();
+        const startEl = document.getElementById('staffFilterStartDate');
+        const endEl = document.getElementById('staffFilterEndDate');
+        if (startEl) startEl.value = todayStr;
+        if (endEl) endEl.value = todayStr;
         renderStaffModule();
+    }
+
+    window.applyStaffFilter = function() {
+        renderStaffModule();
+        showToast("Staff statement filtered.");
+    }
+
+    window.clearStaffFilters = function() {
+        const todayStr = getISODate();
+        const startEl = document.getElementById('staffFilterStartDate');
+        const endEl = document.getElementById('staffFilterEndDate');
+        if (startEl) startEl.value = todayStr;
+        if (endEl) endEl.value = todayStr;
+        renderStaffModule();
+        showToast("Staff filter reset to today.");
     }
 
     window.renameActiveStaff = async function() {
@@ -1934,20 +2360,8 @@
             return;
         }
 
-        staffLedgers[trimmedName] = staffLedgers[oldName];
-        delete staffLedgers[oldName];
+        if (!await change(x => { if (!x.staffLedgers[oldName] || x.staffLedgers[trimmedName]) return false; x.staffLedgers[trimmedName] = x.staffLedgers[oldName]; delete x.staffLedgers[oldName]; })) return;
         activeStaff = trimmedName;
-
-        try {
-            await setDoc(docRef, {
-                staffLedgers: {
-                    [oldName]: deleteField(),
-                    [trimmedName]: staffLedgers[trimmedName]
-                }
-            }, { merge: true });
-        } catch (error) {
-            console.error("Firestore staff rename error: ", error);
-        }
 
         renderStaffModule();
         showToast("Staff member renamed successfully.");
@@ -1967,77 +2381,24 @@
 
         if (confirm(`Are you sure you want to delete staff member "${activeStaff}"?`)) {
             const staffToDelete = activeStaff;
-            delete staffLedgers[staffToDelete];
-
-            try {
-                await setDoc(docRef, {
-                    staffLedgers: {
-                        [staffToDelete]: deleteField()
-                    }
-                }, { merge: true });
-            } catch (error) {
-                console.error("Firestore staff delete error: ", error);
-            }
+            if (!await change(x => {
+                const list = x.staffLedgers[staffToDelete];
+                if (!list || Math.abs(list.reduce((t, i) => t + (i.type === 'advance' ? i.amount : -i.amount), 0)) > 0.001) return false;
+                delete x.staffLedgers[staffToDelete];
+            })) return;
 
             const remainingStaff = Object.keys(staffLedgers);
-            activeStaff = remainingStaff.length > 0 ? remainingStaff[0] : '';
+            activeStaff = remainingStaff.sort((a, b) => a.localeCompare(b)).length > 0 ? remainingStaff[0] : '';
             
             renderStaffModule();
             showToast("Staff member deleted.");
         }
     }
 
-    window.addStaffTransaction = function(e) {
-        e.preventDefault();
-        const date = document.getElementById('staffTxDate').value || getISODate();
-        const desc = capitalizeFirstLetter(document.getElementById('staffTxDesc').value.trim());
-        const amount = parseFloat(document.getElementById('staffTxAmount').value);
-        const type = document.getElementById('staffTxType').value;
+    window.addStaffTransaction = e => addEntry(e, 'staffLedgers', activeStaff, 'staffTx');
 
-        if (!staffLedgers[activeStaff]) staffLedgers[activeStaff] = [];
-        
-        staffLedgers[activeStaff].push({ id: Date.now(), date, desc, amount, type });
-        saveToFirestoreImmediate();
-        
-        document.getElementById('staffTxDesc').value = '';
-        document.getElementById('staffTxAmount').value = '';
-        document.getElementById('staffTxDesc').focus();
-        document.getElementById('staffTxDate').value = getISODate();
-        
-        renderStaffModule();
-        showToast("Staff transaction added.");
-    }
-
-    window.editStaffTransaction = function(id) {
-        const entries = staffLedgers[activeStaff];
-        const item = entries.find(i => i.id === id);
-        if (!item) return;
-
-        const newDesc = prompt("Narration:", item.desc);
-        if (newDesc === null) return;
-
-        const newAmountStr = prompt("Amount (₹):", item.amount);
-        if (newAmountStr === null) return;
-
-        const newAmount = parseFloat(newAmountStr);
-        if (!isNaN(newAmount) && newDesc.trim() !== '') {
-            item.desc = capitalizeFirstLetter(newDesc.trim());
-            item.amount = newAmount;
-            saveToFirestoreImmediate();
-            renderStaffModule();
-            showToast("Staff entry updated.");
-        } else {
-            showToast("Invalid input provided.");
-        }
-    }
-
-    window.deleteStaffTransaction = function(id) {
-        if (confirm("Delete this staff entry?")) {
-            staffLedgers[activeStaff] = staffLedgers[activeStaff].filter(item => item.id !== id);
-            saveToFirestoreImmediate();
-            renderStaffModule();
-            showToast("Staff entry deleted.");
-        }
+    window.deleteStaffTransaction = async function(id) {
+        if (confirm("Delete this staff entry?") && await removeEntry('staffLedgers', 'staff', activeStaff, id)) showUndo('staff', id);
     }
 
     function calculateStaffBalance(name) {
@@ -2049,22 +2410,25 @@
         return bal;
     }
 
-    function renderStaffModule() {
+    window.renderStaffModule = function() {
         const tabsContainer = document.getElementById('staffSelectorTabs');
         tabsContainer.innerHTML = '';
 
-        const staffNames = Object.keys(staffLedgers);
+        const staffNames = sortedNames(staffLedgers);
         if (staffNames.length > 0 && !staffLedgers[activeStaff]) {
             activeStaff = staffNames[0];
         }
 
         staffNames.forEach(name => {
             const bal = calculateStaffBalance(name);
-            const pill = document.createElement('div');
-            pill.className = `staff-tab-pill ${name === activeStaff ? 'active' : ''}`;
-            pill.innerHTML = `<span>${name}</span> <span style="font-size:0.75rem; opacity:0.85;">(${formatINR(bal)})</span>`;
-            pill.onclick = () => switchStaff(name);
-            tabsContainer.appendChild(pill);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `btn ${name === activeStaff ? 'btn-action' : ''}`;
+            btn.style.fontSize = '0.85rem';
+            btn.style.whiteSpace = 'nowrap';
+            btn.innerHTML = `${name} <span style="font-size:0.75rem; opacity:0.8;">(${formatINR(bal)})</span>`;
+            btn.onclick = () => switchStaff(name);
+            tabsContainer.appendChild(btn);
         });
 
         document.getElementById('activeStaffName').textContent = activeStaff || 'None';
@@ -2072,34 +2436,61 @@
         const currentStaffBal = activeStaff ? calculateStaffBalance(activeStaff) : 0;
         document.getElementById('activeStaffBalance').textContent = formatINR(currentStaffBal);
 
+        const todayISO = getISODate();
+        const startEl = document.getElementById('staffFilterStartDate');
+        const endEl = document.getElementById('staffFilterEndDate');
+        const startDate = normalizeISODate(startEl?.value) || todayISO;
+        const endDate = normalizeISODate(endEl?.value) || todayISO;
+
         const tbody = document.getElementById('staffTableBody');
         const fragment = document.createDocumentFragment();
-        let entries = activeStaff ? (staffLedgers[activeStaff] || []) : [];
+        const entries = activeStaff ? (staffLedgers[activeStaff] || []) : [];
 
-        let runningBal = 0;
-        let processedEntries = entries.map(item => {
-            if (item.type === 'advance') runningBal += item.amount;
-            else runningBal -= item.amount;
-            return { ...item, balanceAfter: runningBal };
+        let openingBalance = 0;
+        const filteredEntries = [];
+
+        entries.forEach(item => {
+            const itemDate = normalizeISODate(item.date);
+            if (!itemDate) return;
+            if (startDate && itemDate < startDate) {
+                if (item.type === 'advance') openingBalance += item.amount;
+                else openingBalance -= item.amount;
+            } else if ((!startDate || itemDate >= startDate) && (!endDate || itemDate <= endDate)) {
+                filteredEntries.push(item);
+            }
         });
 
-        processedEntries.forEach(item => {
+        const openingTr = document.createElement('tr');
+        openingTr.style.backgroundColor = 'var(--border)';
+        openingTr.innerHTML = `
+            <td>${formatDateDisplay(startDate)}</td>
+            <td><strong>Opening Balance</strong></td>
+            <td>-</td>
+            <td>-</td>
+            <td><strong>${formatINR(openingBalance)}</strong></td>
+            <td>-</td>
+        `;
+        fragment.appendChild(openingTr);
+
+        let runningBal = openingBalance;
+        filteredEntries.forEach(item => {
+            if (item.type === 'advance') runningBal += item.amount;
+            else runningBal -= item.amount;
+
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td>${formatDateDisplay(item.date)}</td>
                 <td>${item.desc}</td>
-                <td style="color: ${item.type === 'advance' ? 'var(--danger)' : 'var(--success)'}; font-weight: 600;">
+                <td style="color: ${item.type === 'advance' ? 'var(--danger)' : 'var(--success)'}; font-weight: bold;">
                     ${item.type === 'advance' ? 'Advance Given' : 'Repayment'}
                 </td>
                 <td>${formatINR(item.amount)}</td>
-                <td><strong>${formatINR(item.balanceAfter)}</strong></td>
+                <td><strong>${formatINR(runningBal)}</strong></td>
                 <td>
                     <div class="actions-cell">
-                        <button class="btn btn-warning btn-icon" style="width: 28px; height: 28px;" onclick="editStaffTransaction(${item.id})" title="Edit">
-                            <svg viewBox="0 0 24 24" width="12" height="12"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                        </button>
-                        <button class="btn btn-danger btn-icon" style="width: 28px; height: 28px;" onclick="deleteStaffTransaction(${item.id})" title="Delete">
-                            <svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        <button type="button" class="btn btn-icon" style="width:28px; height:28px;" onclick="editEntry('staff', ${item.id})" title="Edit">✎</button>
+                    <button type="button" class="btn btn-danger btn-icon" style="width: 28px; height: 28px;" onclick="deleteStaffTransaction(${item.id})" title="Delete">
+                            <svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                         </button>
                     </div>
                 </td>
@@ -2132,9 +2523,27 @@
         });
         document.getElementById('dashTotalOutstanding').textContent = formatINR(totalOutstanding);
 
-        updateDashboardTotals();
+        renderStaffModule();
+        renderTopPending();
     }
     
+    function showDayDifference() {
+        const card = document.getElementById('dashClosingBalance').parentElement;
+        let line = document.getElementById('dayDiff');
+        if (!line) {
+            line = document.createElement('div');
+            line.id = 'dayDiff';
+            line.style.cssText = 'margin-top:6px; font-size:0.85rem; font-weight:bold;';
+            card.appendChild(line);
+        }
+        const today = getISODate();
+        const prev = dayHistory.filter(r => r.date < today).sort((a, b) => b.date.localeCompare(a.date))[0];
+        if (!prev) { line.textContent = 'No previous day saved'; return; }
+        const num = t => parseFloat(String(t).replace(/[^0-9.-]/g, '')) || 0;
+        const d = Math.round((num(document.getElementById('dashClosingBalance').textContent) - num(prev.finalBal)) * 100) / 100;
+        line.textContent = `Difference from ${prev.date}: ${d > 0 ? '+' : ''}${formatINR(d)}`;
+    }
+
     window.saveCurrentDayHistory = function() {
         const dateVal = getISODate();
         const totalOut = document.getElementById('dashTotalOutstanding').textContent;
@@ -2146,36 +2555,19 @@
         const dayClose = formatINR(dayCloseRaw);
         const shelfCash = formatINR(shelfCashRaw);
 
-        let todayRecordIndex = dayHistory.findIndex(r => r.date === dateVal);
-        
-        const newRecord = {
-            id: todayRecordIndex !== -1 ? dayHistory[todayRecordIndex].id : Date.now(),
-            date: dateVal,
-            totalOut,
-            staffHold,
-            dayClose,
-            shelfCash,
-            finalBal
-        };
+        const figure = id => formatINR(parseFloat(document.getElementById(id).value) || 0);
+        const newRecord = { id: Date.now(), date: dateVal, totalOut, staffHold, dayClose, shelfCash, finalBal,
+            sbi: figure('sbiInput'), phonePe: figure('phonePeInput'), owners: figure('ownersHoldingsInput') };
 
-        if (todayRecordIndex !== -1) {
-            dayHistory[todayRecordIndex] = newRecord;
-        } else {
-            dayHistory.unshift(newRecord);
-        }
-        
-        saveToFirestoreWithHistory();
-        showToast("Day history saved successfully.");
-        if (currentTab === 'history') renderDayHistory();
+        change(x => {
+            const i = x.dayHistory.findIndex(r => r.date === dateVal);
+            if (i < 0) x.dayHistory.unshift(newRecord);
+            else x.dayHistory[i] = { ...newRecord, id: x.dayHistory[i].id };
+        }).then(ok => { if (ok) celebrate(); });
     }
 
-    window.deleteHistoryRecord = function(id) {
-        if (confirm("Delete record?")) {
-            dayHistory = dayHistory.filter(rec => rec.id !== id);
-            saveToFirestoreWithHistory();
-            renderDayHistory();
-            showToast("History record deleted.");
-        }
+    window.deleteHistoryRecord = async function(id) {
+        if (confirm("Delete record?") && await change(s => { s.dayHistory = s.dayHistory.filter(r => r.id !== id); })) showToast("History record deleted.");
     }
 
     function renderDayHistory() {
@@ -2183,7 +2575,7 @@
         const fragment = document.createDocumentFragment();
         
         if (dayHistory.length === 0) {
-            container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem;">No history available.</p>';
+            container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.95rem;">No history available.</p>';
             return;
         }
 
@@ -2193,17 +2585,20 @@
             
             card.innerHTML = `
                 <div class="history-card-header">
-                    <h3 style="margin: 0; font-size: 0.95rem; color: var(--text-main); font-weight: 600;">Date: ${formatDateDisplay(record.date)}</h3>
-                    <button class="btn btn-danger btn-icon" style="width: 28px; height: 28px;" onclick="deleteHistoryRecord(${record.id})" title="Delete">
-                        <svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <h3 style="margin: 0; font-size: 0.95rem; color: var(--text-main);">Date: ${formatDateDisplay(record.date)}</h3>
+                    <button type="button" class="btn btn-danger btn-icon" style="width: 28px; height: 28px;" onclick="deleteHistoryRecord(${record.id})" title="Delete">
+                        <svg viewBox="0 0 24 24" width="13" height="13"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
                     </button>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 0.85rem; color: var(--secondary);">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-size: 0.9rem; color: var(--secondary);">
                     <div><strong>Outstanding:</strong> ${record.totalOut || '₹0.00'}</div>
                     <div><strong>Staff Entry:</strong> ${record.staffHold || '₹0.00'}</div>
                     <div><strong>Day Closing:</strong> ${record.dayClose || '₹0.00'}</div>
                     <div><strong>Shelf Cash:</strong> ${record.shelfCash || '₹0.00'}</div>
-                    <div style="grid-column: span 4; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 1rem; color: var(--success);">
+                    <div><strong>SBI:</strong> ${record.sbi || 'Not recorded'}</div>
+                    <div><strong>Phone Pe:</strong> ${record.phonePe || 'Not recorded'}</div>
+                    <div><strong>Owners Holdings:</strong> ${record.owners || 'Not recorded'}</div>
+                    <div style="grid-column: 1 / -1; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 1.05rem; color: var(--danger);">
                         <strong>Closing Balance: ${record.finalBal || '₹0.00'}</strong>
                     </div>
                 </div>
@@ -2215,14 +2610,16 @@
     }
 
     window.exportJSON = function() {
-        const fullBackup = { ledgers, dayHistory, staffLedgers };
+        if (!loaded) return showToast("Data is not loaded yet. No backup made.");
+        const fullBackup = { ledgers, dayHistory, staffLedgers, recycleBin };
         const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullBackup, null, 2));
         const downloadAnchor = document.createElement('a');
         downloadAnchor.setAttribute("href", dataStr);
-        downloadAnchor.setAttribute("download", `backup.json`);
+        downloadAnchor.setAttribute("download", `backup-${getISODate()}.json`);
         document.body.appendChild(downloadAnchor);
         downloadAnchor.click();
         downloadAnchor.remove();
+        localStorage.setItem('dc_lastBackup', Date.now());
         showToast("Backup exported successfully.");
     }
 
@@ -2231,33 +2628,33 @@
         if (!file) return;
         const reader = new FileReader();
         reader.onload = async function(e) {
-            try {
-                const imported = JSON.parse(e.target.result);
-                if (imported.ledgers) {
-                    ledgers = imported.ledgers;
-                    if (imported.dayHistory) dayHistory = imported.dayHistory;
-                    if (imported.staffLedgers) staffLedgers = imported.staffLedgers;
-                    await saveToFirestoreWithHistory();
-                    showToast("Data restored successfully.");
-                }
-            } catch (err) { showToast("Invalid JSON backup file."); }
+            let imported;
+            try { imported = JSON.parse(e.target.result); } catch (err) { return showToast("Invalid JSON backup file."); }
+            if (!imported || !imported.ledgers) return showToast("Invalid JSON backup file.");
+            if (!confirm("Replace current data with this backup?")) return;
+            const ok = await change(x => {
+                ['ledgers', 'staffLedgers', 'dayHistory', 'recycleBin'].forEach(k => { if (imported[k]) x[k] = imported[k]; });
+            });
+            if (ok) showToast("Data restored successfully.");
         };
+        event.target.value = '';
         reader.readAsText(file);
     }
 
     window.sendWhatsAppStatement = function() {
         const allEntries = ledgers[activeBorrower] || [];
-        const startDate = document.getElementById('filterStartDate').value;
-        const endDate = document.getElementById('filterEndDate').value;
+        const startDate = normalizeISODate(document.getElementById('filterStartDate').value);
+        const endDate = normalizeISODate(document.getElementById('filterEndDate').value);
 
         let openingBalance = 0;
         let filteredEntries = [];
 
         allEntries.forEach(item => {
-            if (startDate && item.date < startDate) {
+            const itemDate = normalizeISODate(item.date);
+            if (startDate && itemDate < startDate) {
                 if (item.type === 'borrowed') openingBalance += item.amount;
                 else openingBalance -= item.amount;
-            } else if ((!startDate || item.date >= startDate) && (!endDate || item.date <= endDate)) {
+            } else if ((!startDate || itemDate >= startDate) && (!endDate || itemDate <= endDate)) {
                 filteredEntries.push(item);
             }
         });
@@ -2270,7 +2667,7 @@
 
         const closingBalance = openingBalance + periodNet;
         const padR = (str, len) => (str + ' '.repeat(len)).slice(0, len);
-        const padL = (str, len) => (' '.repeat(len) + str).slice(-len);
+        const padL = (str, len) => String(str).padStart(len);
 
         let message = `===============================\n`;
         message += `       *SALES STATEMENT*      \n`;
@@ -2285,30 +2682,30 @@
         
         message += `\n*TRANSACTION DETAILS*\n`;
         message += "```\n";
-        message += `${padR('DATE', 10)} | ${padR('DESC', 10)} | ${padL('AMOUNT', 9)}\n`;
-        message += `-----------+------------+----------\n`;
+        message += `${padR('DATE', 10)} | ${padR('DESC', 10)} | ${padL('AMOUNT', 13)}\n`;
+        message += `-----------+------------+--------------\n`;
 
         const openDateStr = startDate ? formatDateDisplay(startDate) : '-';
         const openPrefix = openingBalance >= 0 ? '+' : '';
-        message += `${padR(openDateStr, 10)} | ${padR('OPEN BAL', 10)} | ${padL(openPrefix + openingBalance.toFixed(2), 9)}\n`;
-        message += `-----------+------------+----------\n`;
+        message += `${padR(openDateStr, 10)} | ${padR('OPEN BAL', 10)} | ${padL(openPrefix + openingBalance.toFixed(2), 13)}\n`;
+        message += `-----------+------------+--------------\n`;
 
         if (filteredEntries.length === 0) {
-            message += `${padR('', 10)} | ${padR('No trans.', 10)} | ${padL('-', 9)}\n`;
+            message += `${padR('', 10)} | ${padR('No trans.', 10)} | ${padL('-', 13)}\n`;
         } else {
             filteredEntries.forEach(item => {
                 const dateStr = padR(formatDateDisplay(item.date), 10);
                 const descStr = padR(item.desc.length > 10 ? item.desc.substring(0, 8) + '..' : item.desc, 10);
                 const prefix = item.type === 'borrowed' ? '+' : '-';
-                const amountStr = padL(prefix + item.amount.toFixed(2), 9);
+                const amountStr = padL(prefix + item.amount.toFixed(2), 13);
                 message += `${dateStr} | ${descStr} | ${amountStr}\n`;
             });
         }
 
-        message += `-----------+------------+----------\n`;
+        message += `-----------+------------+--------------\n`;
         const closeDateStr = endDate ? formatDateDisplay(endDate) : 'TODAY';
         const closePrefix = closingBalance >= 0 ? '+' : '';
-        message += `${padR(closeDateStr, 10)} | ${padR('CLOSE BAL', 10)} | ${padL(closePrefix + closingBalance.toFixed(2), 9)}\n`;
+        message += `${padR(closeDateStr, 10)} | ${padR('CLOSE BAL', 10)} | ${padL(closePrefix + closingBalance.toFixed(2), 13)}\n`;
         message += "```\n\n";
         message += `===============================\n`;
         message += `_Thank you for your business._`;
@@ -2317,18 +2714,30 @@
         window.open(`https://api.whatsapp.com/send?text=${encodedMessage}`, '_blank');
     }
 </script>
+
 <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then((reg) => {
-          console.log('Service Worker registered successfully with scope: ', reg.scope);
-        })
-        .catch((err) => {
-          console.log('Service Worker registration failed: ', err);
+(function () {
+    function paint(el) {
+        var t = el.textContent.trim(), n = parseFloat(t.replace(/[^0-9.]/g, ''));
+        var cls = !n ? 'bal-zero' : (t.indexOf('-') > -1 ? 'bal-neg' : 'bal-pos');
+        ['bal-pos', 'bal-neg', 'bal-zero'].forEach(function (c) { el.classList.toggle(c, c === cls); });
+    }
+    function paintAll() {
+        document.querySelectorAll('#totalBalance, #activeStaffBalance, #sidebarGrandTotal, .account-bal').forEach(paint);
+        ['ledgerBody', 'staffTableBody'].forEach(function (id) {
+            var body = document.getElementById(id);
+            if (!body) return;
+            var heads = Array.from(body.closest('table').querySelectorAll('thead th'));
+            var col = heads.findIndex(function (th) { return th.textContent.indexOf('Balance') > -1; });
+            Array.from(body.rows).forEach(function (row) {
+                var cell = row.cells[col];
+                if (cell && row.cells.length === heads.length) paint(cell.querySelector('strong') || cell);
+            });
         });
-    });
-  }
+    }
+    new MutationObserver(paintAll).observe(document.getElementById('mainAppContainer'), { childList: true, subtree: true, characterData: true });
+    paintAll();
+})();
 </script>
 </body>
 </html>
