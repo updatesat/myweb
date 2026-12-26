@@ -837,7 +837,7 @@
 
     <style>
     /* --- PHONE LAYOUT (screen only) --- */
-    @media screen and (max-width:700px) {
+    @media screen {
         body { font-size:15px; -webkit-text-size-adjust:100%; }
         input, select { font-size:16px !important; min-height:44px; max-width:100%; box-sizing:border-box; }
         input[type="checkbox"] { min-height:0; }
@@ -2796,6 +2796,66 @@
     }
     new MutationObserver(paintAll).observe(document.getElementById('mainAppContainer'), { childList: true, subtree: true, characterData: true });
     paintAll();
+})();
+</script>
+<style>
+@media screen {
+  #mainAppContainer { max-width:520px; margin:0 auto; padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
+  .layout-wrapper { display:block !important; }
+  .main-content, .sidebar { width:100% !important; max-width:none !important; box-sizing:border-box; animation:none !important; transform:none !important; }
+  .app-title-box { display:flex; flex-wrap:nowrap; justify-content:space-between; align-items:center; }
+  .header-actions { display:none !important; position:absolute; right:8px; top:100%; width:190px !important; flex-direction:column; gap:6px; padding:8px; background:var(--card-bg); border:1px solid var(--border); border-radius:12px; z-index:80; }
+  .header-actions.open { display:flex !important; }
+  .app-title-box { position:relative; z-index:75; }
+  .sidebar { display:none !important; position:static !important; height:auto !important; max-height:none !important; }
+  body[data-tab="ledgerView"].listing .sidebar { display:block !important; }
+  body[data-tab="ledgerView"].listing #ledgerView { display:none !important; }
+  .sidebar h3:first-child, #statementTab { display:none !important; }
+  body[data-tab="ledgerView"].listing #ledgersSection { display:block !important; }
+  .borrower-selector { display:flex !important; flex-direction:column; gap:8px; max-height:none !important; overflow:visible !important; }
+  .borrower-selector .btn-tab { width:100%; min-height:56px; display:flex; justify-content:space-between; align-items:center; flex:none; }
+  #mNav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; display:grid; grid-template-columns:repeat(5,1fr); background:var(--card-bg); border-top:1px solid var(--border); padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px)); box-sizing:border-box; z-index:60; }
+  #mNav button { display:flex; flex-direction:column; align-items:center; justify-content:center; width:auto !important; margin:0 !important; padding:4px 0 !important; min-height:56px; font-size:0.72rem !important; border-radius:10px; }
+  #mNav button::before { content:attr(data-icon); font-size:1.35rem; }
+  #mBack { display:none; align-self:flex-start; }
+  body[data-tab="ledgerView"] #mBack { display:block; }
+  #mAdd { display:none; position:fixed; right:max(16px, calc(50% - 244px)); bottom:calc(84px + env(safe-area-inset-bottom,0px)); border-radius:30px; padding:0 22px; min-height:54px; z-index:55; }
+  body[data-tab="staffView"] #mAdd, body[data-tab="ledgerView"]:not(.listing) #mAdd { display:block; }
+  form#transactionForm, form#staffTransactionForm { display:none !important; }
+  form#transactionForm.open, form#staffTransactionForm.open { display:grid !important; position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; box-sizing:border-box; margin:0; z-index:70; background:var(--card-bg); border:1px solid var(--border); border-radius:18px 18px 0 0; padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px)); box-shadow:0 0 0 100vmax rgba(0,0,0,.45); max-height:85dvh; overflow-y:auto; }
+  .mClose { grid-column:1 / -1; }
+  body[data-tab="ledgerView"]:not(.listing) #ledgerView, body[data-tab="staffView"] #staffView { padding-bottom:76px !important; }
+  #toastContainer { bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important; z-index:10002; }
+}
+@media print { #mNav, #mAdd, #mBack, #mMore, .mClose { display:none !important; } }
+</style>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const make = (tag, id, text, cls) => { const e = document.createElement(tag); e.type = 'button'; if (id) e.id = id; e.textContent = text; e.className = cls || 'btn'; return e; };
+  const app = $('mainAppContainer'), actions = app.querySelector('.header-actions') || document.querySelector('.header-actions');
+  const nav = document.createElement('nav'); nav.id = 'mNav';
+  const buttons = [['nav-dashboard','🏠','Home'],['nav-ledgers','📒','Ledgers'],['nav-staff','👤','Staff'],['nav-history','🕘','History']].map(([id, icon, label]) => { const b = $(id); b.dataset.icon = icon; b.textContent = label; return b; });
+  const bin = document.querySelector('[onclick="openRecycleBin()"]'); bin.dataset.icon = '🗑️'; bin.textContent = 'Bin';
+  nav.append(...buttons, bin); app.appendChild(nav);
+  const more = make('button', 'mMore', '⋮'); actions.before(more);
+  const back = make('button', 'mBack', '‹ All accounts'); $('ledgerView').prepend(back);
+  const add = make('button', 'mAdd', '+ Add entry', 'btn btn-action'); app.appendChild(add);
+  const forms = [$('transactionForm'), $('staffTransactionForm')];
+  const closeSheet = () => forms.forEach(f => f.classList.remove('open'));
+  forms.forEach(f => { const c = make('button', '', 'Close', 'btn mClose'); c.onclick = closeSheet; f.appendChild(c); });
+  const sync = () => { document.body.dataset.tab = ['dashboardView','ledgerView','staffView','historyView'].find(v => $(v).style.display !== 'none') || 'dashboardView'; };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'), was = actions.classList.contains('open');
+    actions.classList.toggle('open', t === more && !was);
+    if (!t) return;
+    if (t.parentNode === nav) { closeSheet(); window.scrollTo(0, 0); document.body.classList.toggle('listing', t.id === 'nav-ledgers'); }
+    if (t === back) { closeSheet(); document.body.classList.add('listing'); }
+    if (t.closest('#borrowerList')) { document.body.classList.remove('listing'); window.scrollTo(0, 0); }
+    if (t === add) { const f = forms[document.body.dataset.tab === 'staffView' ? 1 : 0]; f.classList.add('open'); const d = f.querySelector('input[type="date"]'); if (!d.value) d.value = new Date().toLocaleDateString('en-CA'); }
+    setTimeout(sync, 0);
+  });
+  sync();
 })();
 </script>
 </body>
