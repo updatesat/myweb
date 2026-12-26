@@ -834,6 +834,59 @@
             [data-theme="dark"] .bal-neg { color:#f87171 !important; }
         }
     </style>
+
+    <style>
+    /* --- PHONE LAYOUT (screen only) --- */
+    @media screen and (max-width:700px) {
+        body { font-size:15px; -webkit-text-size-adjust:100%; }
+        input, select { font-size:16px !important; min-height:44px; max-width:100%; box-sizing:border-box; }
+        input[type="checkbox"] { min-height:0; }
+        .btn { min-height:44px; }
+        .btn-icon { width:44px !important; height:44px !important; }
+        .app-title-box { position:static; flex-wrap:wrap; gap:8px; padding:10px 12px; }
+        .app-title-box h1 { font-size:1.05rem; }
+        .header-actions { width:100%; }
+        .header-actions .btn { flex:1; padding:6px 4px !important; }
+        .layout-wrapper { padding:8px; gap:10px; }
+        .main-content { min-width:0; gap:10px; }
+        .sidebar { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:8px; }
+        .sidebar .btn-nav { width:100% !important; text-align:center !important; padding:8px 4px !important; }
+        #statementTab, #ledgersSection, .sidebar-totals-box { grid-column:1 / -1; }
+        #statementTab .btn-nav:first-child { flex:1; }
+        .sidebar-totals-box { justify-content:space-between; margin:0 !important; }
+        .summary-card { flex-wrap:wrap; gap:8px; padding:12px; }
+        .dashboard-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+        .dash-card { padding:10px; min-width:0; }
+        .dash-card input { width:100%; }
+        .dash-card .value { font-size:1.15rem; overflow-wrap:anywhere; }
+        .dash-card-closing, .cash-input-group, .dash-card:has(.cash-input-group) { grid-column:1 / -1; }
+        .cash-input-group { display:flex; gap:8px; }
+        .staff-section { padding:10px; }
+        .staff-section > div { flex-wrap:wrap; gap:8px; }
+        #staffSelectorTabs { display:flex; flex-wrap:wrap; }
+        form#transactionForm, form#staffTransactionForm { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:8px; padding:10px; }
+        .main-content form > * { min-width:0; margin:0; }
+        .main-content form input, .main-content form select { width:100%; }
+        .main-content form .form-group:nth-child(2), .main-content form button { grid-column:1 / -1; height:46px !important; }
+        .filter-bar { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+        .filter-bar > span { display:none; }
+        .filter-bar input { width:100%; }
+        #toggleOpeningBalBtn { grid-column:1 / -1; }
+        /* each table row becomes a card, so nothing scrolls sideways */
+        .table-container { border:0; background:transparent; overflow:visible; padding:0; }
+        .table-container table, .table-container tbody, .table-container tr, .table-container td { display:block; width:100%; min-width:0; box-sizing:border-box; }
+        .table-container thead { display:none; }
+        .table-container tr { background:var(--card-bg); border:1px solid var(--border); border-radius:10px; margin-bottom:8px; padding:4px 0; }
+        .table-container td { display:flex; justify-content:space-between; gap:12px; border:0; padding:6px 12px; text-align:right; overflow-wrap:anywhere; }
+        .table-container td::before { content:attr(data-label); color:var(--text-muted); text-align:left; }
+        .table-container .actions-cell { justify-content:flex-end; gap:8px; }
+        .table-container td[data-label="Action"]::before { content:none; }
+        .history-card > div:last-child { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+        .modal-content { width:calc(100vw - 24px) !important; max-height:90dvh; overflow-y:auto; box-sizing:border-box; }
+        .denom-grid input { width:100%; min-width:0; }
+        #toastContainer { left:12px; right:12px; bottom:12px; }
+    }
+    </style>
 </head>
 <body data-theme="light">
 
@@ -2723,6 +2776,12 @@
         ['bal-pos', 'bal-neg', 'bal-zero'].forEach(function (c) { el.classList.toggle(c, c === cls); });
     }
     function paintAll() {
+        document.querySelectorAll('.table-container table').forEach(function (table) {
+            var heads = table.querySelectorAll('thead th');
+            table.querySelectorAll('tbody tr').forEach(function (row) {
+                Array.from(row.cells).forEach(function (cell, i) { cell.setAttribute('data-label', heads[i] ? heads[i].textContent.trim() : ''); });
+            });
+        });
         document.querySelectorAll('#totalBalance, #activeStaffBalance, #sidebarGrandTotal, .account-bal').forEach(paint);
         ['ledgerBody', 'staffTableBody'].forEach(function (id) {
             var body = document.getElementById(id);
